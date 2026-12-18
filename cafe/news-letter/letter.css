@@ -1,0 +1,46 @@
+.site-header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.site-header .text-link { font-size: .9rem; }
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(2rem, 5vw, 5rem) 5%;
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  column-gap: 8%;
+  row-gap: 1.25rem;
+}
+.portrait { grid-row: span 2; align-self: start; padding-top: 1rem; }
+.portrait img { box-shadow: 0 16px 35px #4c361936, 0 2px 6px #4c361933; transform: rotate(-3deg); }
+h1 { font-size: clamp(1.9rem, 3.35vw, 2.55rem); line-height: 1.4; font-weight: 500; margin: .35rem 0 1rem; }
+.invitation p + p { margin-top: .7rem; }
+.registration { min-width: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+label[for="email"] { font-weight: 600; }
+input[type="email"] {
+  width: 100%;
+  display: block;
+  margin: .4rem 0 1rem;
+  padding: .85rem;
+  font: 1rem sans-serif;
+  border: 1px solid #988d7a;
+  background: #fffefb;
+  border-radius: 4px;
+}
+.permission { display: flex; gap: .65rem; cursor: pointer; }
+input[type="checkbox"] { flex: none; width: 1.2rem; height: 1.2rem; margin: .15rem 0; accent-color: var(--green); }
+.permission, details, #status, .registration a { font-size: .92rem; }
+details { margin: .7rem 0 1rem; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+details p { margin-top: .65rem; }
+button.button { width: 100%; font-family: inherit; font-size: 1rem; cursor: pointer; padding-inline: .4rem; }
+button.button:disabled { background: #676c62; border-color: #676c62; cursor: not-allowed; }
+#verification { margin-bottom: .65rem; }
+#status:not(:empty) { padding: .85rem; background: #eee5d3; margin-top: 1rem; }
+.registration > a { display: inline-block; margin-top: 1.25rem; }
+@media (max-width: 740px) {
+  main { display: block; padding: 1.6rem 6%; }
+  .portrait { width: 31%; float: left; margin: 0 1.5rem 1rem .25rem; padding: 0; }
+  h1 { font-size: clamp(1.32rem, 5.8vw, 2rem); }
+  .invitation p:not(.section-name) { clear: both; font-size: .96rem; }
+  .registration { margin-top: 1rem; clear: both; }
+  .site-header .brand span { font-size: 1.6rem; }
+}
