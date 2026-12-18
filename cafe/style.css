@@ -233,6 +233,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .hero-content { padding: 1.7rem 1.2rem 0; }
   .hero h1 { font-size: clamp(1.95rem, 8vw, 3.25rem); }
   .hero .button { padding-inline: 1em; }
+  .hero .hero-link-note { width: fit-content; padding: .12em .45em; background: #f3ece2; border-radius: 3px; }
   .cards { grid-template-columns: 1fr; gap: .8rem; }
   .cards a { display: grid; grid-template-columns: 37% 1fr; align-items: stretch; }
   .cards img { aspect-ratio: 1.45; height: 100%; }
