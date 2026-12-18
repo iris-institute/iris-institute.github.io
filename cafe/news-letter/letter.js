@@ -1,6 +1,8 @@
 const api = "https://iris-cafe-letter.iris-deploy.workers.dev";
 const form = document.querySelector("#signup");
 const button = form.querySelector("button");
+const email = form.querySelector("#email");
+const consent = form.querySelector("#consent");
 const statusText = document.querySelector("#status");
 const confirmation = document.querySelector("#verification");
 let token = "";
@@ -38,27 +40,22 @@ function showVerification(sitekey) {
 }
 
 async function configure() {
-  statusText.textContent = "登録の受付状況を確認しています。";
   try {
     const response = await fetch(api + "/config", { cache: "no-store", signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error();
+    if (!response.ok) return;
     const config = await response.json();
-    if (config.enabled !== true || !config.sitekey) {
-      statusText.textContent = "メルマガの登録は受付開始前です。LINEオープンチャットには今すぐご参加いただけます。";
-      return;
-    }
+    if (config?.enabled !== true || typeof config.sitekey !== "string" || !config.sitekey.trim()) return;
     statusText.textContent = "";
+    email.disabled = consent.disabled = false;
     showVerification(config.sitekey);
   } catch {
-    statusText.textContent = "受付状況を確認できませんでした。時間をおいてページを再読み込みしてください。";
+    // Keep the default closed state if the registration service is unavailable.
   }
 }
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending || !token || !form.reportValidity()) return;
-  const email = form.querySelector("#email");
-  const consent = form.querySelector("#consent");
   sending = true;
   button.disabled = email.disabled = consent.disabled = true;
   statusText.textContent = "登録しています。";
