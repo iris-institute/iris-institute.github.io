@@ -8,9 +8,16 @@ const confirmation = document.querySelector("#verification");
 let token = "";
 let sending = false;
 
+function updateButton() {
+  button.disabled = sending || !token || !consent.checked;
+}
+
+consent.addEventListener("change", updateButton);
+window.addEventListener("pageshow", updateButton);
+
 function setToken(value) {
   token = value;
-  button.disabled = sending || !token;
+  updateButton();
 }
 
 function showVerification(sitekey) {
@@ -55,7 +62,7 @@ async function configure() {
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (sending || !token || !form.reportValidity()) return;
+  if (sending || !token || !consent.checked || !form.reportValidity()) return;
   sending = true;
   button.disabled = email.disabled = consent.disabled = true;
   statusText.textContent = "登録しています。";

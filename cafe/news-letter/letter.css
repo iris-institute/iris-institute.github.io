@@ -32,7 +32,7 @@ details { margin: .7rem 0 1rem; }
 summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 details p { margin-top: .65rem; }
 button.button { width: 100%; font-family: inherit; font-size: 1rem; cursor: pointer; padding-inline: .4rem; }
-button.button:disabled { background: #676c62; border-color: #676c62; cursor: not-allowed; }
+button.button:disabled { background: #666; border-color: #666; cursor: not-allowed; }
 #verification { margin-bottom: .65rem; }
 #status:not(:empty) { padding: .85rem; background: #eee5d3; margin-top: 1rem; }
 .registration > a { display: inline-block; margin-top: 1.25rem; }

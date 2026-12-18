@@ -244,6 +244,7 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .floating-gift-text {
   display: grid;
+  min-width: 0;
   gap: .2rem;
   text-align: center;
   font-size: .89rem;
@@ -251,11 +252,16 @@ h1, h2, h3, p, figure { margin: 0; }
   line-height: 1.25;
 }
 .floating-gift strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  min-height: 44px;
   padding: .26rem .6rem;
   border-radius: 3px;
   background: var(--green);
   color: #fffaf1;
-  font-size: .86rem;
+  font-size: 17px;
 }
 .floating-gift:hover strong { background: #203a29; }
 @media (max-width: 720px) {
@@ -292,5 +298,6 @@ h1, h2, h3, p, figure { margin: 0; }
     padding: .35rem .45rem;
   }
   .floating-gift img { width: 28px; }
-  .floating-gift-text, .floating-gift strong { font-size: .8rem; }
+  .floating-gift-text { font-size: .8rem; }
+  .floating-gift strong { font-size: 16px; }
 }
