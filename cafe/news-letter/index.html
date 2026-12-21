@@ -10,6 +10,20 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="letter.css?v=20261218-1">
   <script defer src="letter.js?v=20261218-1"></script>
+  <script>
+    if (location.hostname === 'iris-institute.github.io') {
+      // The shared Google tag also serves .com. Keep its HQ stream off here.
+      window['ga-disable-G-J72J6QJSP3'] = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-KW6PM4RJMW');
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-KW6PM4RJMW';
+      document.head.append(tag);
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
