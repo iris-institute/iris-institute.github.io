@@ -49,16 +49,9 @@
   const photos = hero.querySelector('.photos');
   const book = hero.querySelector('.scene-book');
   const sheen = book.querySelector('.card-shine');
-  const controls = document.querySelector('.scene-controls');
-  const toggle = controls.querySelector('.gallery-toggle');
-  const strip = document.getElementById('scenes');
-  const gallery = strip.querySelector('.gallery');
-  const player = controls.querySelector('.play');
-  const counter = controls.querySelector('output');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'iris.lastScene';
   const count = scenes.length;
-  const digits = n => String(n).padStart(2, '0');
   const picture = scene => '/home/scenes/' + scene.slug + '.webp';
   // 一覧は元の並びを保ち、再生順だけを一巡ごとに入れ替える。
   function shuffle(last) {
@@ -86,7 +79,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (!playing || !visible || document.hidden || !strip.hidden ||
+    if (!playing || !visible || document.hidden ||
         book.matches(':focus') || document.querySelector('dialog[open]')) return;
     timer = setTimeout(() => show(index + 1), 9750);
   }
@@ -115,8 +108,6 @@
   function setPlay(on) {
     if (!on) stopShine();
     playing = on;
-    player.setAttribute('aria-label', on ? '一時停止' : '再生');
-    player.classList.toggle('paused', !on);
     schedule();
   }
 
@@ -162,81 +153,13 @@
     book.querySelector('.theme').textContent = scene.theme + 'を知る';
     book.hidden = false;
     shine();
-    counter.textContent = digits(index + 1) + ' / ' + count;
-    for (const button of gallery.children) {
-      button.setAttribute('aria-current', String(button.value === scene.slug));
-    }
     try { localStorage.setItem(key, scene.slug); } catch { /* Storage may be disabled. */ }
     schedule();
   }
 
-  function openGallery(open) {
-    if (open && !gallery.childElementCount) {
-      scenes.forEach(scene => {
-        const button = document.createElement('button');
-        button.value = scene.slug;
-        const img = new Image();
-        img.alt = '';
-        img.loading = 'lazy';
-        img.src = picture(scene);
-        const [country, place] = scene.place.split(' ｜ ');
-        const label = document.createElement('span');
-        label.textContent = place;
-        button.append(img, country, label);
-        button.setAttribute('aria-current', String(scene === order[index]));
-        button.addEventListener('click', () => {
-          openGallery(false);
-          show(order.indexOf(scene));
-          toggle.focus({ preventScroll: true });
-          hero.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
-        });
-        gallery.append(button);
-      });
-    }
-    toggle.setAttribute('aria-expanded', String(open));
-    strip.hidden = !open;
-    if (open) {
-      const current = gallery.querySelector('[aria-current=true]');
-      gallery.scrollLeft = current.offsetLeft - (gallery.clientWidth - current.offsetWidth) / 2;
-      syncArrows();
-    }
-    schedule();
-  }
-
-  const back = strip.querySelector('.back');
-  const forward = strip.querySelector('.forward');
-  function syncArrows() {
-    back.disabled = gallery.scrollLeft <= 1;
-    forward.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
-  }
-  function scrollGallery(direction) {
-    gallery.scrollBy({ left: direction * gallery.clientWidth, behavior: motion.matches ? 'instant' : 'smooth' });
-  }
-  back.addEventListener('click', () => scrollGallery(-1));
-  forward.addEventListener('click', () => scrollGallery(1));
-  gallery.addEventListener('scroll', syncArrows);
-  new ResizeObserver(syncArrows).observe(gallery);
-
-  toggle.addEventListener('click', () => openGallery(strip.hidden));
-  controls.querySelector('.previous').addEventListener('click', () => show(index - 1));
-  controls.querySelector('.next').addEventListener('click', () => show(index + 1));
-  player.addEventListener('click', () => {
-    if (!strip.hidden) openGallery(false);
-    setPlay(!playing);
-  });
-
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
         document.querySelector('dialog[open]') || event.target.closest('input, textarea, [contenteditable]')) return;
-    if (event.key === 'Escape' && !strip.hidden) {
-      openGallery(false);
-      toggle.focus();
-    }
-    if (strip.contains(event.target)) {
-      if (event.key === 'ArrowLeft') event.target.previousElementSibling?.focus();
-      if (event.key === 'ArrowRight') event.target.nextElementSibling?.focus();
-      return;
-    }
     if (!visible) return;
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
@@ -261,13 +184,12 @@
   book.addEventListener('blur', schedule);
   document.querySelector('#search').addEventListener('close', schedule);
   document.querySelector('.magnifier').addEventListener('click', () => clearTimeout(timer));
-  motion.addEventListener('change', () => setPlay(false));
+  motion.addEventListener('change', () => setPlay(!motion.matches && count > 1));
   new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= 0.45;
     schedule();
   }, { threshold: 0.45 }).observe(hero);
 
-  controls.hidden = count < 2;
   setPlay(playing && count > 1);
   show(0);
 })();

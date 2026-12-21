@@ -1,7 +1,7 @@
 (() => {
   const gift = document.querySelector('.floating-gift');
   const obstacles = document.querySelectorAll(
-    '.actions a, .scene-book, .gallery-toggle, .scene-tools, .gallery-strip, ' +
+    '.actions a, .scene-book, ' +
     '.feature h2 a, .feature > p, .story h3, .more, .banner h2, .travel p, .affiliate-note'
   );
   let full, compact;
