@@ -1,11 +1,12 @@
 const inlineGiftLink = document.querySelector(".gift .button");
+const communityLink = document.querySelector(".community .button");
 const floatingGift = document.querySelector(".floating-gift");
 
 function updateGiftLink() {
   const inlineBounds = inlineGiftLink.getBoundingClientRect();
-  const availableBottom = window.innerHeight - 70;
-  const visibleHeight = Math.min(inlineBounds.bottom, availableBottom) - Math.max(inlineBounds.top, 0);
-  floatingGift.hidden = visibleHeight >= inlineBounds.height * .8;
+  const inlineVisible = inlineBounds.top < window.innerHeight && inlineBounds.bottom > 0;
+  const atCommunityLink = communityLink.getBoundingClientRect().top < window.innerHeight;
+  floatingGift.hidden = inlineVisible || atCommunityLink;
 }
 
 window.addEventListener("scroll", updateGiftLink, { passive: true });

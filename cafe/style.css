@@ -226,9 +226,9 @@ h1, h2, h3, p, figure { margin: 0; }
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  gap: .66rem;
+  gap: .8rem;
   max-width: calc(100vw - 2rem);
-  padding: .48rem .6rem;
+  padding: .625rem .75rem;
   border: 1px solid #c5b286;
   border-radius: 6px;
   background: var(--paper);
@@ -239,15 +239,15 @@ h1, h2, h3, p, figure { margin: 0; }
 .floating-gift[hidden] { display: none; }
 .floating-gift img {
   flex: 0 0 auto;
-  width: 35px;
+  width: 50px;
   border-radius: 1px;
 }
 .floating-gift-text {
   display: grid;
   min-width: 0;
-  gap: .2rem;
+  gap: .35rem;
   text-align: center;
-  font-size: .89rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -256,12 +256,12 @@ h1, h2, h3, p, figure { margin: 0; }
   align-items: center;
   justify-content: center;
   gap: .25em;
-  min-height: 44px;
-  padding: .26rem .6rem;
+  min-height: 54px;
+  padding: .35rem .8rem;
   border-radius: 3px;
   background: var(--green);
   color: #fffaf1;
-  font-size: 17px;
+  font-size: 1.3125rem;
 }
 .floating-gift:hover strong { background: #203a29; }
 @media (max-width: 830px) {
@@ -291,17 +291,17 @@ h1, h2, h3, p, figure { margin: 0; }
   .gift .button { grid-column: 1 / -1; justify-self: center; }
   .community { grid-template-columns: 1fr; }
   .community figure { max-width: min(280px, 82vw); }
-  .site-footer { flex-wrap: wrap; padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+  .site-footer { flex-wrap: wrap; }
   .floating-gift {
     right: max(.65rem, env(safe-area-inset-right));
     bottom: max(.65rem, env(safe-area-inset-bottom));
     max-width: calc(100vw - 1.3rem);
-    gap: .45rem;
-    padding: .35rem .45rem;
+    gap: .625rem;
+    padding: .45rem .55rem;
   }
-  .floating-gift img { width: 28px; }
-  .floating-gift-text { font-size: .8rem; }
-  .floating-gift strong { font-size: 16px; }
+  .floating-gift img { width: 38px; }
+  .floating-gift-text { font-size: .9375rem; gap: .25rem; }
+  .floating-gift strong { min-height: 50px; font-size: 1.1875rem; padding-inline: .625rem; }
 }
 
 @media (max-width: 365px) {
