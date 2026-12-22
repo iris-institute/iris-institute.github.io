@@ -9,9 +9,11 @@
 
   const suggestions = [
     ['Iris Insights', '解説記事', 'https://iris-institute.com/insights/'],
-    ['世界を読む本棚', '書籍一覧', 'https://iris-institute.com/books/'],
+    ['世界を読む本棚', '書籍一覧', '/books/'],
     ['Iris Café', '交流・読み物', '/cafe/'],
     ['ベトナムは、なぜ米の輸出大国に？', '米の輸出とドイモイ政策', 'https://iris-institute.com/insights/vietnam-doi-moi/#s3'],
+    ['地図で世界史を学ぶ方法', 'マラッカ海峡と港町の歴史・Iris Café', '/cafe/history-map/'],
+    ['旅行記の書き方と例文', '旅の記録・旅行日記・Iris Café', '/cafe/travel-journal/'],
     ['Iris Café Letter', 'メルマガ・世界を読み解く50の問い', '/cafe/news-letter/'],
     ['主宰者プロフィール', 'Iris Café', '/profile/'],
     ['Tianyinzi', '旅・note', 'https://note.com/tianyinzi']

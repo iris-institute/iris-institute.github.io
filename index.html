@@ -14,7 +14,7 @@
   <link rel="icon" href="/cafe/images/iris.webp" type="image/webp">
   <link rel="stylesheet" href="/home/style.css">
   <link rel="stylesheet" href="/home/scenes.css?v=20261222">
-  <script src="/home/search.js" defer></script>
+  <script src="/home/search.js?v=20261222" defer></script>
   <script src="/home/scenes.js?v=20261222" defer></script>
   <script src="/home/gift.js" defer></script>
   <script>
@@ -31,13 +31,17 @@
       document.head.append(tag);
     }
   </script>
+  <!-- Iris metadata -->
+  <meta property="og:site_name" content="Iris">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Iris", "url": "https://iris-institute.github.io/", "inLanguage": "ja"}</script>
+  <!-- /Iris metadata -->
 </head>
 <body>
   <header class="masthead">
     <a class="wordmark" href="/" aria-label="Iris トップ"><img width="65" height="61" alt="" src="/cafe/images/iris.webp">Iris</a>
     <nav aria-label="メイン">
       <a href="https://iris-institute.com/insights/">世界を知る</a>
-      <a href="https://iris-institute.com/books/">本を探す</a>
+      <a href="/books/">本を探す</a>
       <a href="/cafe/">Iris Café</a>
       <a class="institute" href="https://iris-institute.com/">Iris Institute <span aria-hidden="true">↗</span></a>
     </nav>
@@ -89,19 +93,19 @@
       </section>
       <section class="feature" aria-labelledby="cafe">
         <h2 id="cafe"><a href="/cafe/">Iris Café</a></h2>
-        <p>世界を語り合う</p>
-        <a class="story" href="/cafe/#community">
+        <p>旅と歴史の読み物・交流</p>
+        <a class="story" href="/cafe/">
           <img src="/home/images/cafe.webp" alt="" width="766" height="260">
           <h3>世界が好きな人の、<span>もうひとつの居場所。</span></h3>
-          <span class="more">交流に参加する <span aria-hidden="true">→</span></span>
+          <span class="more">読み物と交流の案内を見る <span aria-hidden="true">→</span></span>
         </a>
       </section>
     </div>
 
-    <a class="banner shelf" href="https://iris-institute.com/books/">
+    <a class="banner shelf" href="/books/">
       <img class="backdrop" loading="lazy" src="/home/images/shelf.webp" width="1536" height="214" alt="">
       <h2>世界を読む本棚</h2>
-      <span class="more">書籍一覧へ <span aria-hidden="true">↗</span></span>
+      <span class="more">書籍一覧へ <span aria-hidden="true">→</span></span>
     </a>
     <a class="banner travel" href="https://note.com/tianyinzi">
       <img class="backdrop" loading="lazy" src="/home/images/coast.webp" width="1536" height="196" alt="">

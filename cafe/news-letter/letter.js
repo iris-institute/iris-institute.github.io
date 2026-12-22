@@ -49,14 +49,17 @@ function showVerification(sitekey) {
 async function configure() {
   try {
     const response = await fetch(api + "/config", { cache: "no-store", signal: AbortSignal.timeout(12000) });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error("config");
     const config = await response.json();
-    if (config?.enabled !== true || typeof config.sitekey !== "string" || !config.sitekey.trim()) return;
-    statusText.textContent = "";
+    if (config?.enabled === false) {
+      statusText.textContent = "現在、登録受付を一時停止しています。";
+      return;
+    }
+    if (config?.enabled !== true || typeof config.sitekey !== "string" || !config.sitekey.trim()) throw new Error("config");
     email.disabled = consent.disabled = false;
     showVerification(config.sitekey);
   } catch {
-    // Keep the default closed state if the registration service is unavailable.
+    statusText.textContent = "登録フォームを読み込めませんでした。ページを再読み込みしてください。";
   }
 }
 

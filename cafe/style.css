@@ -308,3 +308,11 @@ h1, h2, h3, p, figure { margin: 0; }
   .site-header { padding-inline: .45rem; }
   .site-header nav { gap: .12rem; justify-content: space-between; }
 }
+@media (max-width: 990px) {
+  .site-header { flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .site-header nav { width: 100%; flex-wrap: wrap; justify-content: center; gap: .6rem 1.1rem; }
+}
+@media (max-width: 520px) {
+  .site-header nav { max-width: 22rem; gap: .35rem 1.2rem; }
+  .site-header nav a { font-size: .875rem; }
+}
