@@ -413,9 +413,9 @@ function letter() {
     cities[1][2] +
     "</h2><p>" +
     "朝の歩道に、赤い椅子が並ぶ。腰を下ろすと、いつもの街が少しだけ違って見える。" +
-    '</p><details><summary>続きを読む</summary><p class="body">' +
+    '</p><p class="body">' +
     "フィルターから一滴ずつ落ちるコーヒー。その下には白い練乳が待っている。氷をかき混ぜるあいだにも、自転車の花売りがゆっくりと通り過ぎていく。" +
-    '</p><p>朝の一杯を、あなたならどんな景色の前で飲みたいですか。</p></details><div class="form"><div class="bar">' +
+    '</p><p>朝の一杯を、あなたならどんな景色の前で飲みたいですか。</p><div class="form"><div class="bar">' +
     pic("pdf") +
     '<div><small>登録特典・無料 PDF</small><h3>世界を読み解く<br>50の問い</h3></div></div><p>初回のお便りでは「なぜブラジルには日系人が多いのか？」を、一杯のコーヒーからたどります。</p><a href="' +
     official +
