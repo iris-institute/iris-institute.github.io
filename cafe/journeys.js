@@ -181,9 +181,7 @@ function slide(n) {
   city = (n + cities.length) % cities.length;
   let [img, loc, title] = cities[city];
   document.querySelector(".hero").innerHTML =
-    (!desktop.matches && img === "hanoi"
-      ? '<img class="morning" alt="" src="images/journeys/old.webp">'
-      : pic(img)) +
+    pic(img) +
     '<div class="intro"><h1>世界を知る。<br>世界とつながる。</h1><p>世界が好きな人のための、<br>もうひとつの居場所。</p><div class="paths"><a class="peek" target="_blank" rel="noopener" href="' +
     lineURL +
     '">世界カフェをのぞく ↗<small>(LINEオープンチャット)</small></a></div></div><div class="caption"><small>⌖　' +
