@@ -357,9 +357,26 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 5px 3% calc(5px + env(safe-area-inset-bottom, 0px));
-  padding-inline: min(3%, 16px);
+  padding-inline: min(2%, 12px) 40px;
   gap: 5px;
 }
+html.gift-closed { --space: 0px; }
+.gift-closed #gift, .gift-closed .wide-gift { display: none; }
+.gift-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 40px;
+  color: #425948;
+  font: 22px/1 Arial, sans-serif;
+  border-radius: 50%;
+}
+.gift-close:is(:hover, :focus-visible) {
+  background: #ede8d9;
+  color: #143723;
+}
+#gift .sample { white-space: nowrap; }
 #gift svg {
   width: 54px;
   height: 61px;
@@ -802,6 +819,11 @@ dialog::backdrop {
 #gift svg {
   width: 40px;
   height: 50px;
+}
+@media (max-width: 465px) {
+  #gift svg { width: 28px; height: 40px; }
+  #gift .sample { padding-inline: 2px; }
+  #gift b { padding-inline: 5px; }
 }
 @media (max-width: 365px) {
   #gift svg {

@@ -651,9 +651,10 @@ function render() {
     ? homeTitle
     : (app.querySelector("h1,h2")?.textContent || "メニュー") + "｜Iris Café";
 }
+const closeGiftButton = '<button type="button" class="gift-close" aria-label="メルマガの案内を閉じる">×</button>';
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<aside id="gift" aria-label="メルマガ登録特典"><a href="#letter" class="sample"><span>✉</span>見本を読む</a><a href="${official}" target="_blank" rel="noopener">${pic("pdf")}<div><small>メルマガ登録特典・無料 PDF</small><b>世界を読み解く50の問いを受け取る ↗</b></div></a></aside>`,
+  `<aside id="gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="#letter" class="sample"><span>✉</span>見本を読む</a><a href="${official}" target="_blank" rel="noopener">${pic("pdf")}<div><small>メルマガ登録特典・無料 PDF</small><b>世界を読み解く50の問いを受け取る ↗</b></div></a></aside>`,
 );
 document.body.insertAdjacentHTML(
   "beforeend",
@@ -661,11 +662,11 @@ document.body.insertAdjacentHTML(
 );
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<a class="wide-gift" href="${official}"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガで受け取る →</strong></span></a>`,
+  `<aside class="wide-gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="${official}"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガで受け取る →</strong></span></a></aside>`,
 );
 const gift = document.querySelector(".wide-gift");
 function positionGift() {
-  if (!desktop.matches) return;
+  if (!desktop.matches || document.documentElement.classList.contains("gift-closed")) return;
   const reserve = gift.getBoundingClientRect();
   const touches = (el) => {
     const r = el.getBoundingClientRect();

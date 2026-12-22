@@ -95,6 +95,12 @@
   box-shadow: 0 4px 16px #29271e2a;
   text-decoration: none;
 }
+.wide-gift > a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding-right: 1.65rem;
+}
 .wide-gift[hidden] {
   display: none;
 }
@@ -103,7 +109,7 @@
   width: 50px;
   border-radius: 1px;
 }
-.wide-gift > span {
+.wide-gift > a > span {
   display: grid;
   min-width: 0;
   gap: 0.35rem;
@@ -124,7 +130,7 @@
   color: #fffaf1;
   font-size: 1.3125rem;
 }
-.wide-gift:hover strong {
+.wide-gift > a:hover strong {
   background: #203a29;
 }
 /* The wide homepage follows the original Café typography and artwork. */
@@ -511,7 +517,7 @@ footer {
   .wide-gift img {
     width: 38px;
   }
-  .wide-gift > span,
+  .wide-gift > a > span,
   .wide-gift strong {
     font-size: 15px;
     min-height: 38px;
