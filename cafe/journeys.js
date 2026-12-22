@@ -122,6 +122,7 @@ const books = [
   {
     slug: "egypt",
     country: "エジプト",
+    asin: "B0HTWY9PGF",
     category: "歴史",
     title: "【図解】エジプトを読み解く",
     hook: "カイロの夜を、本の中へ",
@@ -177,6 +178,16 @@ let city = /egypt/i.test(location.search + document.referrer) ? 0 : 1,
 const reduceMotion = matchMedia("(prefers-reduced-motion:reduce)");
 const invite =
   '<a class="invite" href="#letter">✉　世界の物語をメールで<b>Iris Café Letter</b><span class="link">お便りの見本を読む →</span></a>';
+function amazonUrl(book) {
+  return `https://www.amazon.co.jp/dp/${book.asin}?tag=iris-site-22`;
+}
+function slideBookLink(index) {
+  const book = books.find((item) => item.slug === stops[index][0]);
+  return `<a class="jump" href="${amazonUrl(book)}" target="_blank" rel="noopener sponsored">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+    <span><small>［PR］Amazon</small><span class="book-part">${book.country}</span><wbr><span class="book-part">を読み解く <span aria-hidden="true">↗</span></span></span>
+  </a>`;
+}
 function slide(n) {
   city = (n + cities.length) % cities.length;
   let [img, loc, title] = cities[city];
@@ -190,7 +201,9 @@ function slide(n) {
     title +
     '</h2><div class="actions"><a class="link" href="#story' +
     city +
-    '">物語を読む →</a><a class="jump" href="#shelf" aria-label="世界を旅する本棚へ"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>本棚へ →</a></div></div>';
+    '">物語を読む →</a>' +
+    slideBookLink(city) +
+    "</div></div>";
   clearInterval(timer);
   if (!paused)
     timer = setInterval(() => {
@@ -363,7 +376,8 @@ function conversation(i) {
 let lastEgypt = 0,
   egyptStory = 0;
 function egyptPage() {
-  return `<section class="pad essay long"><a class="link" href="${lastEgypt ? "#story" + egyptStory : "#shelf"}">← ${lastEgypt ? "読んでいた記事へ戻る" : "本棚へ戻る"}</a>${cover("egypt")}<div class="gold">IRIS BOOKS　／　エジプト</div><h1>【図解】エジプトを読み解く</h1><h3>歴史・地理・文化・政治・経済<br>5つの視点で読む、本当のエジプト</h3><p>カフェで流れる歌、日没後の食卓、店の地下室に残る独立運動の記憶。カイロの街角からエジプトの近現代をたどるなら、第1章から第3章を行き来してみてください。</p><a class="cta" href="https://www.amazon.co.jp/s?i=digital-text&k=${encodeURIComponent("エジプトを読み解く Iris")}" target="_blank" rel="noopener">［PR］Amazonでこの本を探す ↗</a><h2>カイロの夜から読む8つの一節</h2>${extracts[0]
+  const egypt = books.find((book) => book.slug === "egypt");
+  return `<section class="pad essay long"><a class="link" href="${lastEgypt ? "#story" + egyptStory : "#shelf"}">← ${lastEgypt ? "読んでいた記事へ戻る" : "本棚へ戻る"}</a>${cover("egypt")}<div class="gold">IRIS BOOKS　／　エジプト</div><h1>【図解】エジプトを読み解く</h1><h3>歴史・地理・文化・政治・経済<br>5つの視点で読む、本当のエジプト</h3><p>カフェで流れる歌、日没後の食卓、店の地下室に残る独立運動の記憶。カイロの街角からエジプトの近現代をたどるなら、第1章から第3章を行き来してみてください。</p><a class="cta" href="${amazonUrl(egypt)}" target="_blank" rel="noopener sponsored">［PR］Amazonで見る ↗</a><h2>カイロの夜から読む8つの一節</h2>${extracts[0]
     .filter((x) => x.k === "egypt")
     .map(
       (x) =>
@@ -466,7 +480,7 @@ function detail(i) {
   return `<section class="pad essay"><a class="link" href="#shelf">← 本棚へ</a>${cover(b.slug)}
  <div class="gold">${b.country}　／　${b.category}</div><h1 style="font-size:clamp(22px,6.6vw,32px)">${b.title}</h1>
  <p>${b.intro}</p>
- <a class="cta" href="https://www.amazon.co.jp/dp/${b.asin}" target="_blank" rel="noopener">［PR］Amazonで見る ↗</a>
+ <a class="cta" href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored">［PR］Amazonで見る ↗</a>
  <a class="center link" href="https://iris-institute.com/books/${b.slug}" target="_blank" rel="noopener">Iris Institute の書籍紹介 ↗</a>
  ${more}${story ? `<a class="row" href="#story${j}">${pic(cities[j][0])}<div><small>街の物語を読む</small>${cities[j][2]}</div></a>` : ""}
  ${invite}<br><div class="gold">本棚をもう一歩</div>${bookRow(books[b.next])}<a class="center link" href="#shelf">本棚に戻る →</a></section>`;
@@ -524,7 +538,7 @@ function render() {
     (r === "menu" ? "×" : "☰") +
     '</a></header><nav aria-label="メインナビゲーション"><a href="#home">世界のカフェ</a><a href="#journal">読みもの</a><a href="#shelf">本棚</a><a href="#club">交流</a></nav></div><main tabindex="-1">' +
     html +
-    '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a></footer>';
+    '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a><p class="disclosure">Amazonのアソシエイトとして、Iris Caféは適格販売により収入を得ています。</p></footer>';
   if (home) {
     slide(city);
     let hero = document.querySelector(".hero"),
