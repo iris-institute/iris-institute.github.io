@@ -204,30 +204,119 @@ function slide(n) {
     '">物語を読む →</a>' +
     slideBookLink(city) +
     "</div></div>";
-  clearInterval(timer);
-  if (!paused)
-    timer = setInterval(() => {
-      const hero = document.querySelector(".hero");
-      if (
-        hero &&
-        !document.hidden &&
-        !reduceMotion.matches &&
-        hero.getBoundingClientRect().bottom > 0 &&
-        hero.getBoundingClientRect().top < innerHeight &&
-        !hero.matches(":focus-within, :hover, :active")
-      )
-        slide(city + 1);
-    }, 8000);
 }
-function move(delta) {
-  paused = true;
-  const hero = document.querySelector(".hero");
-  const selected = [...hero.querySelectorAll("a")].indexOf(
-    document.activeElement,
+
+// Manual navigation never changes the explicit Space-key pause preference.
+function startCarousel(hero) {
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let start = null;
+  let suppressTap = false;
+  let touchInput = false;
+  let keyboardFocus = false;
+  let resumedHere = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused) return;
+    timer = setTimeout(() => {
+      const bounds = hero.getBoundingClientRect();
+      // Mobile Safari and Chrome can keep :hover and focus after a tap.
+      const mouseOver = mouse.matches && !touchInput && hero.matches(":hover");
+      const reading = keyboardFocus && hero.contains(document.activeElement);
+      if (
+        !reduceMotion.matches &&
+        !document.hidden &&
+        !start &&
+        bounds.bottom > 0 &&
+        bounds.top < innerHeight &&
+        !reading &&
+        (!mouseOver || (resumedHere && document.activeElement === hero))
+      ) {
+        slide(city + 1);
+      }
+      schedule();
+    }, 5000);
+  }
+
+  function move(delta, keepFocus) {
+    const selected = keepFocus
+      ? [...hero.querySelectorAll("a")].indexOf(document.activeElement)
+      : -1;
+    slide(city + delta);
+    if (selected >= 0)
+      hero.querySelectorAll("a")[selected].focus({ preventScroll: true });
+    schedule();
+  }
+  hero.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") touchInput = false;
+  });
+  hero.addEventListener("focusin", (event) => {
+    keyboardFocus = !touchInput || event.target.matches(":focus-visible");
+    resumedHere = false;
+  });
+  hero.addEventListener("keydown", (event) => {
+    touchInput = false;
+    keyboardFocus = true;
+    resumedHere = false;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1, true);
+    } else if (event.key === " " && event.target === hero) {
+      event.preventDefault();
+      if (event.repeat) return;
+      paused = !paused;
+      resumedHere = !paused;
+      keyboardFocus = paused;
+      schedule();
+    }
+  });
+  hero.addEventListener(
+    "touchstart",
+    (event) => {
+      clearTimeout(timer);
+      touchInput = true;
+      keyboardFocus = false;
+      suppressTap = event.touches.length !== 1;
+      start = suppressTap ? null : event.touches[0];
+    },
+    { passive: true },
   );
-  slide(city + delta);
-  if (selected >= 0)
-    hero.querySelectorAll("a")[selected].focus({ preventScroll: true });
+  hero.addEventListener("touchcancel", () => {
+    start = null;
+    suppressTap = false;
+    schedule();
+  });
+  hero.addEventListener(
+    "touchend",
+    (event) => {
+      const from = start;
+      start = null;
+      if (!event.touches.length) schedule();
+      if (!from || event.touches.length) return;
+      const to = event.changedTouches[0];
+      const dx = to.clientX - from.clientX;
+      const dy = to.clientY - from.clientY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        suppressTap = true;
+        if (event.cancelable) event.preventDefault();
+        move(dx < 0 ? 1 : -1, false);
+      }
+    },
+    { passive: false },
+  );
+  hero.addEventListener(
+    "click",
+    (event) => {
+      if (suppressTap && event.detail && touchInput) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressTap = false;
+      }
+    },
+    true,
+  );
+  slide(city);
+  schedule();
 }
 function shelf() {
   return (
@@ -498,7 +587,7 @@ function cafeEntrance() {
 }
 function render() {
   document.querySelector("#source")?.close();
-  clearInterval(timer);
+  clearTimeout(timer);
   let r = location.hash.slice(1),
     html = "",
     home = false;
@@ -539,34 +628,7 @@ function render() {
     '</a></header><nav aria-label="メインナビゲーション"><a href="#home">世界のカフェ</a><a href="#journal">読みもの</a><a href="#shelf">本棚</a><a href="#club">交流</a></nav></div><main tabindex="-1">' +
     html +
     '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a><p class="disclosure">Amazonのアソシエイトとして、Iris Caféは適格販売により収入を得ています。</p></footer>';
-  if (home) {
-    slide(city);
-    let hero = document.querySelector(".hero"),
-      start;
-    hero.onkeydown = (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        move(event.key === "ArrowLeft" ? -1 : 1);
-      } else if (event.key === " " && event.target === hero) {
-        event.preventDefault();
-        paused = !paused;
-        slide(city);
-      }
-    };
-    hero.ontouchstart = (e) => {
-      start = e.touches[0];
-    };
-    hero.ontouchend = (e) => {
-      if (!start) return;
-      let dx = e.changedTouches[0].clientX - start.clientX,
-        dy = e.changedTouches[0].clientY - start.clientY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        if (e.cancelable) e.preventDefault();
-        move(dx < 0 ? 1 : -1);
-      }
-      start = null;
-    };
-  }
+  if (home) startCarousel(document.querySelector(".hero"));
   layoutObserver.disconnect();
   layoutObserver.observe(app.querySelector("main"));
   app.scrollTo(0, 0);
