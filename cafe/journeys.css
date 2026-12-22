@@ -1169,6 +1169,13 @@ footer {
 .bybook .book-cover {
   width: clamp(62px, 20vw, 86px);
 }
+.book-row::after {
+  content: none;
+}
+.book-row .amazon-label {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .book-row strong {
   font-size: clamp(16px, 4.6vw, 21px);
   line-height: 1.45;

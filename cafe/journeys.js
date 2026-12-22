@@ -171,7 +171,7 @@ function storyUrl(i) {
 }
 function bookRow(b) {
   const i = stops.findIndex(([slug]) => slug === b.slug);
-  return `<a href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored" class="row book-row">${cover(b.slug)}<div><strong>${b.title}</strong><small>${b.hook || cities[i][2]}<br>［PR］Amazonで見る ↗</small></div></a>`;
+  return `<a href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored" class="row book-row">${cover(b.slug)}<div><strong>${b.title}</strong><small>${b.hook || cities[i][2]}<br>［PR］<span class="amazon-label">Amazonで見る</span></small></div></a>`;
 }
 let city = /egypt/i.test(location.search + document.referrer) ? 0 : 1,
   category = "すべて",
@@ -628,7 +628,6 @@ function render() {
   }
   app.innerHTML =
     '<div class="mast"><header><a href="#home" class="brand">' +
-    '<img src="images/cafe-cup.svg" width="56" height="44" alt="">' +
     'Iris Café</a><a style="font-size:25px" aria-label="メニュー" href="#' +
     (r === "menu" ? "home" : "menu") +
     '">' +
