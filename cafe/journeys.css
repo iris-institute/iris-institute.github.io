@@ -1,0 +1,1174 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #173b29;
+  background: #d7dfd3;
+  font:
+    16px/1.7 "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "Noto Serif CJK JP",
+    serif;
+  overflow-wrap: anywhere;
+}
+#app {
+  max-width: 540px;
+  margin: auto;
+  background: #fdf8ee;
+  min-height: 100svh;
+  box-shadow: 0 0 40px #21301a18;
+}
+a,
+button {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:active,
+a:active {
+  opacity: 0.67;
+}
+header,
+nav,
+.row,
+.bar,
+.brand,
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  padding: 8px 5% 0;
+}
+.brand {
+  font:
+    bold 34px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.brand svg {
+  width: 42px;
+  height: 44px;
+}
+header button {
+  width: 44px;
+  height: 44px;
+  font-size: 23px;
+}
+nav {
+  font-size: clamp(13px, 3.7vw, 16px);
+  margin: 0 5%;
+  height: 46px;
+  border-bottom: 1px solid #bb9b61;
+}
+nav a,
+.tabs button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero {
+  position: relative;
+  height: clamp(450px, calc(100svh - var(--space) - 120px), 620px);
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  background: #fcf6eb;
+  overflow: hidden;
+}
+.hero > svg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  animation: fade 0.45s ease;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #fcf7ed 0%,
+    #fcf7edf7 9%,
+    #fcf7edc4 23%,
+    transparent 43%,
+    transparent 53%,
+    #180f0966 64%,
+    #130c08c7 81%,
+    #140e09ee
+  );
+  z-index: -1;
+}
+.intro,
+.caption {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+}
+.intro {
+  top: 4%;
+}
+.caption {
+  bottom: 8px;
+  color: #fffdf6;
+  text-shadow: 0 1px 6px #0008;
+}
+.intro p {
+  font-weight: 600;
+  margin: 12px 0;
+  font-size: clamp(14px, 4vw, 18px);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 8vw, 38px);
+  line-height: 1.35;
+}
+h2 {
+  font-size: clamp(21px, 6vw, 28px);
+  line-height: 1.42;
+  margin: 5px 0 10px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.jump {
+  height: 54px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: #f6eddb;
+}
+.pad {
+  padding: 24px 5% 34px;
+}
+.gold {
+  font:
+    600 13px Georgia,
+    serif;
+  color: #87612e;
+  letter-spacing: 2px;
+  margin: 0 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gold:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #bb9b61;
+}
+.tabs {
+  margin: 11px 0 18px;
+  justify-content: space-around;
+}
+.tabs button {
+  padding: 0 7px;
+  border-bottom: 2px solid transparent;
+}
+.tabs [aria-pressed="true"] {
+  border-color: currentColor;
+}
+.wide {
+  aspect-ratio: 1.92;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.row {
+  border-top: 1px solid #c8ab76;
+  padding: 15px 0;
+  gap: 15px;
+  justify-content: start;
+}
+.row svg {
+  width: 34%;
+  aspect-ratio: 1.45;
+  flex: none;
+}
+.row small {
+  display: block;
+  margin-top: 4px;
+}
+.row:after {
+  content: "›";
+  margin-left: auto;
+}
+.center {
+  text-align: center;
+  display: block;
+  margin: 14px auto;
+}
+.cta {
+  background: #17432c;
+  display: block;
+  width: 100%;
+  padding: 13px 4px;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  border-radius: 5px;
+  margin: 16px 0;
+}
+.invite {
+  display: block;
+  border-top: 1px solid #bf995c;
+  text-align: center;
+  margin-top: 26px;
+  padding: 23px 4px;
+  background: #f7efdf;
+}
+.invite b {
+  display: block;
+  font: bold 25px Georgia;
+  margin: 6px;
+}
+.photo {
+  aspect-ratio: 1.38;
+  margin: 15px 0;
+}
+.body {
+  line-height: 1.95;
+  color: #342d22;
+  margin: 14px 0;
+}
+.form {
+  background: #f6ebd6;
+  padding: 18px 5%;
+  margin: 22px -5.55% -34px;
+}
+.form svg {
+  width: 26%;
+  height: 99px;
+}
+.form .bar {
+  justify-content: center;
+  gap: 23px;
+  margin-bottom: 14px;
+}
+input {
+  padding: 14px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #a79f8d;
+}
+small {
+  font-size: 13px;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+footer {
+  background: #193d2c;
+  color: #fff9ee;
+  padding: 23px 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.menu a {
+  display: block;
+  border-bottom: 1px solid #cdb389;
+  padding: 16px 0;
+}
+@keyframes fade {
+  from {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+.essay p {
+  margin: 15px 0 20px;
+  line-height: 2;
+  color: #322c23;
+}
+.essay h3 {
+  margin: 26px 0 8px;
+}
+.essay aside {
+  background: #f6ecd8;
+  padding: 18px;
+  margin: 28px 0;
+}
+.essay aside h3 {
+  margin: 6px 0 15px;
+}
+.essay .photo {
+  margin-bottom: 23px;
+}
+:root {
+  --space: calc(78px + env(safe-area-inset-bottom, 0px));
+}
+body {
+  overflow: hidden;
+}
+#app {
+  min-height: 0;
+  height: calc(100vh - var(--space));
+  height: calc(100dvh - var(--space));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#gift {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, 100%);
+  height: var(--space);
+  background: #fbf6eb;
+  box-shadow: 0 -3px 14px #51391317;
+  border-top: 1px solid #c9ae79;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 3% calc(5px + env(safe-area-inset-bottom, 0px));
+  padding-inline: min(3%, 16px);
+  gap: 5px;
+}
+#gift svg {
+  width: 54px;
+  height: 61px;
+}
+#gift a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#gift b {
+  display: block;
+  background: #1c432c;
+  color: white;
+  border-radius: 5px;
+  padding: 7px 12px;
+  line-height: 1.55;
+  font-size: clamp(13px, 3.65vw, 16px);
+}
+#gift small {
+  display: block;
+  color: #76541e;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+#gift .sample {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  border-right: 1px solid #c9ae79;
+  padding: 5px 4%;
+  line-height: 1.55;
+}
+#gift .sample span {
+  display: block;
+  font-size: 19px;
+}
+@media (max-width: 356px) {
+  #gift .sample {
+    padding: 2px;
+  }
+  #gift svg {
+    width: 40px;
+    height: 48px;
+  }
+  .intro p {
+    margin-top: 5px;
+  }
+}
+.long {
+  padding-inline: 6%;
+}
+.long .photo {
+  aspect-ratio: 1.7;
+  margin-bottom: 3px;
+}
+.long .gold {
+  margin: 20px 0 12px;
+}
+.long h1 {
+  font-size: clamp(26px, 7vw, 35px);
+  line-height: 1.45;
+}
+.long h3 {
+  font-size: 18px;
+  margin: 8px 0;
+}
+.long small,
+.long .credit {
+  color: #645237;
+  font-size: 12px;
+}
+.credit {
+  border-block: 1px solid #cbb48f;
+  line-height: 2.1;
+  padding: 12px 0;
+  margin: 20px 0;
+}
+.long p {
+  line-height: 2.05;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-break: auto;
+}
+.long h2 {
+  margin: 38px 0 20px;
+  font-size: 23px;
+  line-height: 1.6;
+}
+.long em {
+  display: block;
+  font: italic 21px Georgia;
+  color: #966f32;
+}
+.ref {
+  font-size: 13px;
+  padding: 0 5px;
+  vertical-align: 2px;
+}
+.long blockquote,
+.sheet,
+.long .summary {
+  margin: 24px 0;
+  padding: 18px;
+  background: #f5eddc;
+  border-inline-start: 3px solid #ac8448;
+}
+.long blockquote div {
+  font: italic 18px/1.5 Georgia;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.long blockquote p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+.long .contents {
+  padding: 16px;
+  background: #f5efdf;
+}
+.contents button,
+.up button {
+  display: block;
+  text-align: left;
+  padding: 11px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #d3be98;
+  width: 100%;
+}
+.up button {
+  text-align: right;
+}
+.long .sheet .gold,
+.summary .gold {
+  margin-top: 0;
+}
+.sheet > div:not(.gold) {
+  border-top: 1px solid #d4c39d;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.sheet strong,
+.long li small {
+  display: block;
+}
+.qa summary {
+  padding: 12px 0;
+  border-bottom: 1px solid #cfbc99;
+}
+.long .method {
+  font-size: 14px;
+}
+.long ol {
+  padding-left: 1.6em;
+}
+.long li {
+  font-size: 14px;
+  margin: 14px 0;
+}
+.long li small {
+  margin-top: 4px;
+}
+.long li a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+dialog {
+  width: min(90%, 405px);
+  border: 1px solid #ac8448;
+  border-radius: 12px;
+  background: #fdf8ee;
+  color: #173b29;
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #0d1c14aa;
+}
+.long :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.long .date {
+  font-size: 12px;
+  color: #786549;
+  margin: 10px 0;
+}
+.bio {
+  background: #f5f0e3;
+  border: 1px solid #dbcfb6;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0 20px;
+}
+.bio > a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 1.45;
+}
+.bio strong {
+  font-size: 19px;
+}
+.bio span,
+.bio dl a {
+  color: #2d6048;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bio dl {
+  display: grid;
+  grid-template-columns: 5.7em auto;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.bio dt,
+.bio dd {
+  margin: 0;
+  border-top: 1px solid #ded3bc;
+  padding: 6px 0;
+}
+.bio dt {
+  font-weight: bold;
+}
+.long .irisQuote {
+  margin: 28px 0;
+  padding: 20px 16px;
+  background: #f3f4eb;
+  border-block: 1px solid #b5c2af;
+}
+.long .irisQuote .gold {
+  margin: 0 0 12px;
+}
+.long .irisQuote blockquote {
+  margin: 12px 0;
+  padding: 0 0 0 15px;
+  background: transparent;
+  border-left: 3px solid #315a46;
+  line-height: 1.95;
+}
+.irisQuote figcaption {
+  text-align: right;
+  font-size: 13px;
+}
+.irisQuote a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.long .irisQuote p {
+  border-top: 1px solid #ced7c5;
+  padding-top: 12px;
+  font-size: 15px;
+  margin-bottom: 0;
+}
+.long .irisQuote {
+  padding: 0;
+}
+.long .bookhit {
+  display: block;
+  padding: 18px 15px 14px;
+  text-decoration: none;
+  font-weight: 400;
+}
+.long .bookhit:hover,
+.bookhit:focus-visible {
+  background: #e6ecdd;
+}
+/* 同じ青で本文中の引用、出典番号、巻末からの戻り先を示す。 */
+.long .bookhit h3,
+.bybook,
+.preview h3,
+.read-preview,
+.ref,
+.long .citations button,
+.long li a,
+.place small a,
+.long .speech a {
+  color: #174b9a;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #174b9a80;
+  text-underline-offset: 0.22em;
+}
+.long .chat-note,
+.line-invite .chat-note {
+  display: block;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 12px;
+  margin-top: -6px;
+}
+.bybook {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  line-height: 2;
+}
+.long .irisQuote p {
+  margin: 0 15px;
+  padding: 12px 0 18px;
+}
+.long .talk {
+  padding: 16px 13px;
+  border-radius: 12px;
+}
+.long .talk .cta {
+  font-size: clamp(14px, 4.35vw, 18px);
+  text-wrap: balance;
+}
+.long .talk > h3 {
+  font-size: 23px;
+  margin: 10px 0 18px;
+}
+.chat {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+.portrait {
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+  gap: 4px;
+}
+.speech {
+  background: #fffdf8;
+  border-radius: 12px;
+  position: relative;
+  padding: 13px 14px;
+  color: #243a2b;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.speech small {
+  display: block;
+  margin-bottom: 6px;
+}
+.speech:before {
+  position: absolute;
+  content: "";
+  left: -9px;
+  top: 16px;
+  border-right: 10px solid #fffdf8;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.speech .link {
+  text-underline-offset: 3px;
+}
+.preview {
+  display: block;
+  padding: 20px 0;
+  border-top: 1px solid #bca67b;
+}
+.preview blockquote {
+  font-weight: 400;
+}
+@media (max-width: 360px) {
+  .long .talk {
+    margin-inline: -7px;
+  }
+  .speech {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+.scene {
+  margin: 20px 0 25px;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.scene figcaption {
+  font-size: 13px;
+  color: #554934;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+.scene small {
+  display: block;
+  font-size: 10px;
+  color: #786854;
+}
+.host {
+  margin: 26px 0;
+}
+.line-invite figure {
+  text-align: center;
+  margin: 0 0 20px;
+}
+.line-invite img {
+  display: block;
+  width: min(74%, 266px, 32svh);
+  height: auto;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+}
+.line-invite figcaption {
+  color: #655536;
+  font-size: 13px;
+}
+.line-invite h2 {
+  font-size: clamp(22px, 5.6vw, 28px);
+  word-break: keep-all;
+  line-height: 1.45;
+  text-align: center;
+}
+.line-invite .cta {
+  font-size: clamp(15px, 4.5vw, 18px);
+}
+.peek {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: #1c422d;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  box-shadow: 0 2px 7px #24160530;
+}
+.peek small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+#gift b {
+  white-space: nowrap;
+  font-size: clamp(11px, 3.2vw, 15px);
+  padding: 8px 7px;
+}
+#gift .sample {
+  padding-inline: 2%;
+}
+#gift svg {
+  width: 40px;
+  height: 50px;
+}
+@media (max-width: 365px) {
+  #gift svg {
+    display: none;
+  }
+  #gift .sample {
+    font-size: 11px;
+  }
+}
+@media (max-height: 730px) {
+  .intro {
+    top: 3%;
+  }
+  .intro h1 {
+    font-size: 28px;
+  }
+  .intro p {
+    margin: 5px 0 8px;
+    font-size: 14px;
+  }
+  .caption h2 {
+    font-size: 23px;
+  }
+}
+
+.hero {
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+}
+.hero .intro,
+.hero .caption {
+  left: 4.4%;
+  right: 4.4%;
+}
+.hero .intro {
+  top: 3%;
+}
+.hero .intro h1 {
+  font-size: clamp(27px, 8.5vw, 41px);
+  font-weight: 800;
+  line-height: 1.36;
+  letter-spacing: 0.012em;
+  color: #113823;
+}
+.hero .intro p {
+  font-size: clamp(14px, 3.95vw, 19px);
+  font-weight: 700;
+  margin-top: clamp(12px, 2vh, 20px);
+  line-height: 1.85;
+  color: #123824;
+  text-shadow: 0 0 9px #fff8ea;
+}
+.hero .caption {
+  bottom: 10px;
+}
+.caption small {
+  font-size: clamp(12px, 3vw, 15px);
+  letter-spacing: 0.06em;
+}
+.hero .caption h2 {
+  font-size: clamp(18px, 5.25vw, 28px);
+  line-height: 1.4;
+  margin: 10px 0 14px;
+  font-weight: 750;
+}
+.hero .caption a {
+  font-size: clamp(14px, 3.6vw, 17px);
+  font-weight: 700;
+}
+.paths {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 13px 3%;
+  background: #f7efdf;
+  gap: 6px;
+}
+.paths .peek {
+  font-size: clamp(13px, 3.6vw, 17px);
+  text-align: center;
+  padding: 9px 12px;
+}
+.paths .jump {
+  background: none;
+  font-size: clamp(13px, 3.6vw, 17px);
+  border-bottom: 1px solid;
+  height: auto;
+  padding: 4px 0;
+}
+@media (max-height: 730px) {
+  .hero .caption h2 {
+    margin: 6px 0 9px;
+    font-size: 19px;
+  }
+}
+.long section:first-of-type .irisQuote {
+  margin-top: 18px;
+}
+.hero .morning {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 67% center;
+}
+.hero .caption small {
+  color: #fff;
+}
+.hero .intro h1 {
+  font-weight: 900;
+}
+.hero .intro p {
+  font-weight: 750;
+}
+@media (max-width: 360px) {
+  .paths .jump {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .paths .peek {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .paths {
+    padding: 9px 4px;
+  }
+}
+
+.hero .intro p {
+  margin: clamp(8px, 1.4vh, 15px) 0 12px;
+  line-height: 1.7;
+}
+.hero .paths {
+  background: none;
+  justify-content: flex-start;
+  gap: 3%;
+  padding: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+.hero .paths a {
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.55;
+  border-radius: 5px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 56px;
+  padding: 0 3px;
+  font-size: clamp(12px, 3.55vw, 17px);
+}
+.hero .paths .jump {
+  background: #fffaf0e8;
+  border: 1px solid #20432e70;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.hero .peek small {
+  font-size: clamp(10px, 2.8vw, 13px);
+}
+.hero .morning {
+  object-position: 70% center;
+}
+@media (max-height: 735px) {
+  .hero .intro p {
+    margin: 6px 0 9px;
+  }
+  .hero .paths a {
+    height: 48px;
+  }
+  .hero .caption h2 {
+    font-size: clamp(16px, 4.7vw, 20px);
+  }
+}
+@media (min-width: 490px) {
+  .hero {
+    min-height: 530px;
+  }
+}
+
+.hero .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 39.5%;
+  column-gap: 2%;
+  align-items: start;
+  top: 5%;
+  left: 4%;
+  right: 4%;
+}
+.hero .intro h1 {
+  font-size: clamp(19px, 5.95vw, 32px);
+  line-height: 1.52;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.hero .intro p {
+  font-size: clamp(12px, 3.54vw, 19px);
+  margin: 12px 0 0;
+  line-height: 1.84;
+  white-space: nowrap;
+}
+.hero .paths {
+  grid-area: 1/2/3/3;
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.hero .paths a {
+  font-size: clamp(11.5px, 3.23vw, 17px);
+  height: clamp(46px, 13.65vw, 70px);
+  letter-spacing: 0;
+  padding: 0 2px;
+}
+.hero .paths .peek small {
+  font-size: clamp(10px, 2.72vw, 14px);
+  letter-spacing: 0;
+}
+.hero .paths .jump {
+  background: #fffcf3e0;
+  text-decoration: none;
+  height: clamp(44px, 11.8vw, 60px);
+}
+@media (max-width: 355px) {
+  .hero .intro {
+    left: 3%;
+    right: 3%;
+    grid-template-columns: minmax(0, 1fr) 41%;
+  }
+  .hero .intro h1 {
+    font-size: 5.8vw;
+  }
+  .hero .intro p {
+    font-size: 3.55vw;
+  }
+  .hero .paths a {
+    font-size: 3.48vw;
+  }
+}
+
+.hero .paths {
+  grid-area: 1/2;
+  align-self: center;
+  margin: 0;
+}
+.hero .intro p {
+  grid-column: 1/-1;
+  font-size: clamp(14px, 4vw, 19px);
+}
+.hero .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hero .actions a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.hero .actions .jump {
+  color: #173b29;
+  background: #fff9ed;
+  border: 1px solid #dac89e;
+  padding: 0 15px;
+  border-radius: 7px;
+  gap: 8px;
+  text-shadow: none;
+  box-shadow: 0 2px 8px #160d0830;
+  font-size: 15px;
+  height: 48px;
+}
+.hero .jump svg {
+  width: 19px;
+  height: 19px;
+}
+.hero .caption h2 {
+  margin-bottom: 10px;
+}
+.hero .actions .jump:active {
+  background: #ecdfc5;
+}
+
+footer {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-height: 670px) {
+  :root {
+    --space: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero {
+    min-height: 0;
+    height: clamp(355px, calc(100dvh - var(--space) - 112px), 465px);
+  }
+  .hero .intro {
+    top: 3%;
+  }
+  .hero .intro h1 {
+    font-size: min(5.8vw, 24px);
+    line-height: 1.32;
+  }
+  .hero .intro p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 6px 0;
+  }
+  .hero .caption h2 {
+    margin: 4px 0 6px;
+  }
+  .hero .caption {
+    bottom: 6px;
+  }
+}
+
+.book-cover {
+  display: block;
+  width: clamp(66px, 20vw, 98px);
+  flex: none;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+.essay > .book-cover {
+  width: min(58%, 230px);
+  margin: 26px auto;
+}
+.bybook {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+.bybook > span,
+.citations button {
+  min-width: 0;
+  text-wrap: balance;
+}
+.citation-part {
+  white-space: nowrap;
+}
+.bybook .book-cover {
+  width: clamp(62px, 20vw, 86px);
+}
+.book-row strong {
+  font-size: clamp(16px, 4.6vw, 21px);
+  line-height: 1.45;
+}
+.place small {
+  font-size: 12px;
+}
+.place small a {
+  text-decoration: underline;
+}
+.hero:focus-visible {
+  outline: 3px solid #866735;
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero > svg {
+    animation: none;
+  }
+}
+
+.wide-header, .wide-gift, .desktop-only {display:none}
