@@ -301,6 +301,17 @@ footer a:hover {
 .hero .actions .jump small {
   font-size: 12px;
 }
+.hero .book-subtitle {
+  margin-top: 4px;
+  color: #514939;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.hero .book-subtitle > span {
+  white-space: nowrap;
+}
 .journal,
 #shelf {
   display: grid;

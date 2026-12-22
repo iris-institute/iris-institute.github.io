@@ -187,7 +187,7 @@ function slideBookLink(index) {
   const book = books.find((item) => item.slug === stops[index][0]);
   return `<a class="jump" href="${amazonUrl(book)}" target="_blank" rel="noopener sponsored">
     <img class="slide-cover" src="images/covers/${book.slug}.jpg" width="44" height="70" alt="">
-    <span><small>［PR］Amazon</small><span class="book-part">${book.country}</span><wbr><span class="book-part">を読み解く <span aria-hidden="true">↗</span></span></span>
+    <span><small>［PR］Amazon</small><span class="book-part">${book.country}</span><wbr><span class="book-part">を読み解く <span aria-hidden="true">↗</span></span><span class="desktop-only book-subtitle">歴史・地理・<span>文化</span>・政治・経済<br>5つの視点で読む、<span>本当の${book.country}</span></span></span>
   </a>`;
 }
 function slide(n) {
@@ -439,7 +439,7 @@ function showSource(i, no) {
   dlg.showModal();
 }
 
-const bio = `<section class="bio"><a href="https://iris-institute.com/profile" target="_blank" rel="noopener"><svg viewBox="157 10 53 53" style="width:46px;height:46px;border-radius:50%;flex:none"><image href="images/journeys/editor.webp" width="684" height="210"/></svg><div><small>著者紹介　｜　Iris Institute 編集長</small><br><strong>國本</strong>　<span>プロフィール ↗</span></div></a><dl><dt>調査・執筆</dt><dd>世界史・国際情勢・地域研究・比較経済</dd><dt>実務分野</dt><dd>ASEANビジネス、グローバルIT・製造DX、海外出版事業</dd><dt>出版実績</dt><dd>世界各国の歴史・文化・経済を中心に約60冊を刊行。<a href="https://iris-institute.com/books/" target="_blank" rel="noopener">Irisの本棚 ↗</a></dd></dl></section>`;
+const bio = `<section class="bio"><a href="/profile/"><svg viewBox="157 10 53 53" style="width:46px;height:46px;border-radius:50%;flex:none"><image href="images/journeys/editor.webp" width="684" height="210"/></svg><div><small>著者紹介　｜　Iris Institute 編集長</small><br><strong>國本</strong>　<span>プロフィール →</span></div></a><dl><dt>調査・執筆</dt><dd>世界史・国際情勢・地域研究・比較経済</dd><dt>実務分野</dt><dd>ASEANビジネス、グローバルIT・製造DX、海外出版事業</dd><dt>出版実績</dt><dd>世界各国の歴史・文化・経済を中心に約60冊を刊行。<a href="https://iris-institute.com/books/" target="_blank" rel="noopener">Irisの本棚 ↗</a></dd></dl></section>`;
 function bookHref(x) {
   // The ASEAN volume is cited in Hanoi but isn't one of the nine shelf books.
   const book = books.find((item) => item.slug === x.k);
@@ -468,7 +468,7 @@ function conversation(i) {
     /『([^』]+)』/g,
     (_, title) => `<a class="link" href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored">『${title}』［PR］</a>`,
   );
-  return `<aside id="talk" class="talk"><small>IRIS CAFÉ　／　読者の交流</small><h3>${b.country}について、<br>話しませんか？</h3><div class="chat"><a class="portrait" href="https://iris-institute.com/profile" target="_blank" rel="noopener">${face}國本</a><div class="speech"><small>Iris Institute 編集長</small>${message}</div></div>${chatInvite(b.country)}</aside>`;
+  return `<aside id="talk" class="talk"><small>IRIS CAFÉ　／　読者の交流</small><h3>${b.country}について、<br>話しませんか？</h3><div class="chat"><a class="portrait" href="/profile/">${face}國本</a><div class="speech"><small>Iris Institute 編集長</small>${message}</div></div>${chatInvite(b.country)}</aside>`;
 }
 let lastEgypt = 0,
   egyptStory = 0;
