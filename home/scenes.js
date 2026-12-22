@@ -130,6 +130,13 @@
     img.alt = '';
     img.fetchPriority = 'high';
     img.src = picture(scene);
+    const cover = new Image(60, 96);
+    cover.className = 'scene-cover';
+    cover.alt = '';
+    cover.src = '/books/covers/' + scene.slug + '.webp';
+    // Keep the photo and link usable if the cover is slow or unavailable.
+    cover.hidden = true;
+    cover.decode().then(() => { cover.hidden = false; }).catch(() => {});
     try {
       await img.decode();
     } catch {
@@ -147,6 +154,7 @@
       const fade = img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 850 });
       fade.onfinish = () => previous.remove();
     }
+    book.querySelector('.scene-cover').replaceWith(cover);
     book.href = 'https://www.amazon.co.jp/dp/' + scene.asin + '?tag=iris-site-22';
     book.querySelector('.place').textContent = scene.place;
     book.querySelector('.book-title').textContent = '『' + scene.title + '』';

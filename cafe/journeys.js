@@ -173,7 +173,7 @@ function bookRow(b) {
   const i = stops.findIndex(([slug]) => slug === b.slug);
   return `<a href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored" class="row book-row">${cover(b.slug)}<div><strong>${b.title}</strong><small>${b.hook || cities[i][2]}<br>［PR］<span class="amazon-label">Amazonで見る</span></small></div></a>`;
 }
-let city = /egypt/i.test(location.search + document.referrer) ? 0 : 1,
+let city = 0,
   category = "すべて",
   timer,
   paused = false;
