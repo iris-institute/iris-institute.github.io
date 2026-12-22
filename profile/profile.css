@@ -34,7 +34,6 @@ a:focus-visible { outline: 3px solid #bb8429; outline-offset: 4px; }
   color: var(--ink);
 }
 .brand { font: bold 1.65rem/1.2 Georgia, serif; gap: .43em; letter-spacing: 0; }
-.brand img { width: 34px; mix-blend-mode: multiply; }
 .masthead nav { gap: clamp(16px, 3vw, 36px); font-size: .875rem; font-weight: 600; }
 .masthead nav a { padding-block: 12px; }
 .masthead nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
@@ -92,6 +91,19 @@ h2 { color: var(--ink); line-height: 1.5; font-size: 2rem; font-weight: 650; let
 .about p { border-left: 1px solid var(--rule); padding-left: 36px; font-size: 1.0625rem; line-height: 2.05; }
 article { padding-block: 40px 52px; }
 article > .wide { max-width: var(--measure); }
+.byline, .host-message { display: flex; align-items: center; }
+.byline { gap: .7rem; margin: .8rem 0; color: var(--ink); }
+.byline strong { font-size: 1.1rem; }
+.byline span:last-child { font-size: .9rem; }
+.host-face {
+  display: block;
+  flex: none;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* Show only the portrait in the Iris Insights author credit. */
+  background: #f6ead7 url("images/editor-credit.png") 15.703125% 47.368421% / 1222.807018% auto no-repeat;
+}
 .ad-note { margin-bottom: 1.1rem; }
 #profile-title { margin: 10px 0 4px; font-size: 2.25rem; }
 .origin { display: grid; grid-template-columns: 1fr 47%; gap: 32px; align-items: center; margin-bottom: 24px; }
@@ -199,6 +211,25 @@ a:is(:hover, :focus-visible) .amazon-button { background: #f38b00; box-shadow: 0
 .closing { background: var(--ink); color: var(--paper); padding-block: 36px 54px; }
 .closing .number { color: #ecd4a2; }
 .closing h2, .closing .more { color: inherit; }
+.host-message { margin-top: 1.35rem; gap: 1rem; }
+.speaker { text-align: center; font-size: .875rem; line-height: 1.5; }
+.speaker .host-face { margin-bottom: .25rem; }
+.speech {
+  position: relative;
+  padding: .75em 1em;
+  border-radius: .85rem;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+.speech::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - .8rem);
+  right: 100%;
+  border-block: .45rem solid transparent;
+  border-right: .65rem solid var(--paper);
+}
 .closing .more { border-color: #dcc699; }
 .closing .more:hover { color: #ecd4a2; }
 footer .prose { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 18px; }
@@ -219,7 +250,6 @@ footer p { font-size: .8125rem; }
   body { font-size: 1.02rem; line-height: 1.9; }
   .masthead { flex-direction: column; gap: 0; padding: 10px var(--edge) 0; }
   .brand { font-size: 1.4rem; }
-  .brand img { width: 28px; }
   .masthead nav { justify-content: space-between; width: 100%; gap: 6px; font-size: clamp(.75rem, 3.35vw, .91rem); }
   .masthead nav a { padding-block: 9px; }
   .hero-inner { display: block; padding-block: 38px 24px; }
