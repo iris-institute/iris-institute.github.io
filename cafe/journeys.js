@@ -237,7 +237,7 @@ function startCarousel(hero) {
         slide(city + 1);
       }
       schedule();
-    }, 5000);
+    }, 3850);
   }
 
   function move(delta, keepFocus) {
