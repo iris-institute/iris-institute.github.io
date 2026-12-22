@@ -140,9 +140,6 @@ body,
   scrollbar-width: auto;
   box-shadow: none;
 }
-#gift {
-  display: none;
-}
 .desktop-only {
   display: block;
 }
