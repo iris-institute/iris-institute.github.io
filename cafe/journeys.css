@@ -330,8 +330,7 @@ footer {
   margin-bottom: 23px;
 }
 :root {
-  --gap-bottom: max(.65rem, env(safe-area-inset-bottom, 0px));
-  --space: calc(6.3rem + var(--gap-bottom));
+  --space: calc(78px + env(safe-area-inset-bottom, 0px));
 }
 body {
   overflow: hidden;
@@ -344,7 +343,67 @@ body {
   overscroll-behavior: contain;
   scrollbar-width: none;
 }
+#gift {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, 100%);
+  height: var(--space);
+  background: #fbf6eb;
+  box-shadow: 0 -3px 14px #51391317;
+  border-top: 1px solid #c9ae79;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 3% calc(5px + env(safe-area-inset-bottom, 0px));
+  padding-inline: min(3%, 16px);
+  gap: 5px;
+}
+#gift svg {
+  width: 54px;
+  height: 61px;
+}
+#gift a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#gift b {
+  display: block;
+  background: #1c432c;
+  color: white;
+  border-radius: 5px;
+  padding: 7px 12px;
+  line-height: 1.55;
+  font-size: clamp(13px, 3.65vw, 16px);
+}
+#gift small {
+  display: block;
+  color: #76541e;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+#gift .sample {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  border-right: 1px solid #c9ae79;
+  padding: 5px 4%;
+  line-height: 1.55;
+}
+#gift .sample span {
+  display: block;
+  font-size: 19px;
+}
 @media (max-width: 356px) {
+  #gift .sample {
+    padding: 2px;
+  }
+  #gift svg {
+    width: 40px;
+    height: 48px;
+  }
   .intro p {
     margin-top: 5px;
   }
@@ -732,6 +791,26 @@ dialog::backdrop {
   font-weight: 400;
   letter-spacing: 0.06em;
 }
+#gift b {
+  white-space: nowrap;
+  font-size: clamp(11px, 3.2vw, 15px);
+  padding: 8px 7px;
+}
+#gift .sample {
+  padding-inline: 2%;
+}
+#gift svg {
+  width: 40px;
+  height: 50px;
+}
+@media (max-width: 365px) {
+  #gift svg {
+    display: none;
+  }
+  #gift .sample {
+    font-size: 11px;
+  }
+}
 @media (max-height: 730px) {
   .intro {
     top: 3%;
@@ -1031,14 +1110,15 @@ dialog::backdrop {
 
 footer {
   flex-wrap: wrap;
-  gap: .5rem .75rem;
-  justify-content: center;
   gap: 12px;
 }
 @media (max-height: 670px) {
+  :root {
+    --space: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
   .hero {
     min-height: 0;
-    height: clamp(355px, calc(100dvh - var(--space) - 112px), 465px);
+    height: clamp(300px, calc(100dvh - var(--space) - 112px), 465px);
   }
   .hero .intro {
     top: 3%;
@@ -1124,41 +1204,4 @@ footer .disclosure {
   text-wrap: balance;
 }
 .mast {display:contents}
-.desktop-only {display:none}
-/* Keep the signup card outside the scroll area so it never covers a link. */
-@media (max-width: 699.98px) {
-  body { background: #fdf8ee; }
-  .wide-gift {
-    position: fixed;
-    right: max(.65rem, env(safe-area-inset-right), (100vw - 540px) / 2 + .65rem);
-    bottom: var(--gap-bottom);
-    display: flex;
-    align-items: center;
-    gap: .625rem;
-    max-width: calc(100% - 1.3rem);
-    padding: .45rem .55rem;
-    border: 1px solid #c5b286;
-    border-radius: 7px;
-    color: #183927;
-    background: #fbf7ef;
-    box-shadow: 0 4px 16px #29271e2a;
-  }
-  .wide-gift img { width: 38px; height: auto; border-radius: 2px; }
-  .wide-gift > span {
-    display: grid;
-    gap: .25rem;
-    text-align: center;
-    font-size: .9375rem;
-    line-height: 1.25;
-  }
-  .wide-gift strong {
-    display: grid;
-    place-items: center;
-    min-height: 50px;
-    padding: .35rem .625rem;
-    border-radius: 3px;
-    background: #2d4a36;
-    color: #fffaf1;
-    font-size: min(1.1875rem, 6vw);
-  }
-}
+.wide-gift, .desktop-only {display:none}

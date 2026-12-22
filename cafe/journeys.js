@@ -634,7 +634,7 @@ function render() {
     (r === "menu" ? "×" : "☰") +
     '</a></header><nav aria-label="メインナビゲーション"><a href="#home">世界のカフェ</a><a href="#journal">読みもの</a><a href="#shelf">本棚</a><a href="#club">交流</a></nav></div><main tabindex="-1">' +
     html +
-    '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">見本を読む</a><a href="/sitemap.html">サイトマップ</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a><p class="disclosure">Amazonのアソシエイトとして、Iris Caféは適格販売により収入を得ています。</p></footer>';
+    '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="/sitemap.html">サイトマップ</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a><p class="disclosure">Amazonのアソシエイトとして、Iris Caféは適格販売により収入を得ています。</p></footer>';
   if (home) startCarousel(document.querySelector(".hero"));
   layoutObserver.disconnect();
   layoutObserver.observe(app.querySelector("main"));
@@ -653,11 +653,15 @@ function render() {
 }
 document.body.insertAdjacentHTML(
   "beforeend",
+  `<aside id="gift" aria-label="メルマガ登録特典"><a href="#letter" class="sample"><span>✉</span>見本を読む</a><a href="${official}" target="_blank" rel="noopener">${pic("pdf")}<div><small>メルマガ登録特典・無料 PDF</small><b>世界を読み解く50の問いを受け取る ↗</b></div></a></aside>`,
+);
+document.body.insertAdjacentHTML(
+  "beforeend",
   '<dialog id="source" aria-label="引用と参考資料"></dialog>',
 );
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<a class="wide-gift" href="${official}" aria-label="『世界を読み解く50の問い』をメルマガで受け取る"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガで受け取る →</strong></span></a>`,
+  `<a class="wide-gift" href="${official}"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガで受け取る →</strong></span></a>`,
 );
 const gift = document.querySelector(".wide-gift");
 function positionGift() {
