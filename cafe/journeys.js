@@ -164,12 +164,14 @@ function placePhotos(i, k) {
     })
     .join("");
 }
-function bookLink(b) {
-  return b.slug === "egypt" ? "#egypt" : "#book" + books.indexOf(b);
+// Keep #story0–7 usable while giving each city a crawlable article URL.
+const storySlugs = ["cairo", "hanoi", "rome", "paris", "mexico-city", "singapore", "lisbon", "london"];
+function storyUrl(i) {
+  return "/cafe/stories/" + storySlugs[i] + "/";
 }
 function bookRow(b) {
   const i = stops.findIndex(([slug]) => slug === b.slug);
-  return `<a href="${bookLink(b)}" class="row book-row">${cover(b.slug)}<div><strong>${b.title}</strong><small>${b.hook || cities[i][2]}</small></div></a>`;
+  return `<a href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored" class="row book-row">${cover(b.slug)}<div><strong>${b.title}</strong><small>${b.hook || cities[i][2]}<br>［PR］Amazonで見る ↗</small></div></a>`;
 }
 let city = /egypt/i.test(location.search + document.referrer) ? 0 : 1,
   category = "すべて",
@@ -199,8 +201,8 @@ function slide(n) {
     loc +
     "</small><h2>" +
     title +
-    '</h2><div class="actions"><a class="link" href="#story' +
-    city +
+    '</h2><div class="actions"><a class="link" href="' +
+    storyUrl(city) +
     '">物語を読む →</a>' +
     slideBookLink(city) +
     "</div></div>";
@@ -358,8 +360,8 @@ function journal() {
     cities
       .map(
         (c, i) =>
-          '<a class="row" href="#story' +
-          i +
+          '<a class="row" href="' +
+          storyUrl(i) +
           '">' +
           pic(c[0]) +
           "<div><small>" +
@@ -369,6 +371,8 @@ function journal() {
           "</strong></div></a>",
       )
       .join("") +
+    '<a class="center link" href="/cafe/history-map/">地図で世界史を学ぶ方法 →</a>' +
+    '<a class="center link" href="/cafe/travel-journal/">旅行記の書き方と例文 →</a>' +
     '<div style="padding:20px;background:#f4ebd8"><div class="gold">本日の問い</div><h3>なぜ、国境には直線が多いのか？</h3><details><summary>解説を読む</summary><p class="body">川や山に沿った国境もあれば、緯線や経線を使って地図上で決められた国境もあります。たとえばエジプトとリビアの国境の大部分は東経25度に沿っています。地図に一本の線を引いたとき、その両側で暮らしてきた人々の往来はどう変わったのでしょう。</p><a href="#letter" class="link">世界を読み解く50の問いとお便りを見る →</a></details></div></section>'
   );
 }
@@ -437,7 +441,11 @@ function showSource(i, no) {
 
 const bio = `<section class="bio"><a href="https://iris-institute.com/profile" target="_blank" rel="noopener"><svg viewBox="157 10 53 53" style="width:46px;height:46px;border-radius:50%;flex:none"><image href="images/journeys/editor.webp" width="684" height="210"/></svg><div><small>著者紹介　｜　Iris Institute 編集長</small><br><strong>國本</strong>　<span>プロフィール ↗</span></div></a><dl><dt>調査・執筆</dt><dd>世界史・国際情勢・地域研究・比較経済</dd><dt>実務分野</dt><dd>ASEANビジネス、グローバルIT・製造DX、海外出版事業</dd><dt>出版実績</dt><dd>世界各国の歴史・文化・経済を中心に約60冊を刊行。<a href="https://iris-institute.com/books/" target="_blank" rel="noopener">Irisの本棚 ↗</a></dd></dl></section>`;
 function bookHref(x) {
-  return x.k === "egypt" ? "#egypt" : "https://iris-institute.com/books/" + x.k;
+  // The ASEAN volume is cited in Hanoi but isn't one of the nine shelf books.
+  const book = books.find((item) => item.slug === x.k);
+  if (book) return amazonUrl(book);
+  if (x.k === "asean-culture") return amazonUrl({ asin: "B0HBWF5QWT" });
+  return "https://iris-institute.com/books/" + x.k;
 }
 function chapterLabel(x) {
   const number = x.ch.match(/\d+-\d+/)?.[0];
@@ -447,18 +455,18 @@ function chapterLabel(x) {
 }
 function bookTitle(x) {
   const [subject, ending] = x.name.split(/(?=を読み解く$)/);
-  const arrow = x.k === "egypt" ? "→" : "↗";
+  const arrow = bookHref(x).startsWith("https://www.amazon.co.jp/") ? "［PR］Amazon ↗" : "↗";
   return `<span class="citation-part">『${subject}</span><wbr><span class="citation-part">${ending || ""}』　${arrow}</span>`;
 }
 function iriQuote(x) {
-  return `<figure class="irisQuote" id="ex${x.sec}" tabindex="-1"><a class="bookhit" href="${bookHref(x)}" ${x.k === "egypt" ? "" : 'target="_blank" rel="noopener"'}><div class="gold">IRIS　／　書籍本文より</div><h3>${x.head}</h3><blockquote>${x.q}</blockquote><span class="bybook">${cover(x.k)}<span>${bookTitle(x)}<br>${chapterLabel(x)} より</span></span></a>${x.note ? `<p>${x.note}</p>` : ""}</figure>`;
+  return `<figure class="irisQuote" id="ex${x.sec}" tabindex="-1"><a class="bookhit" href="${bookHref(x)}" target="_blank" rel="noopener sponsored"><div class="gold">IRIS　／　書籍本文より</div><h3>${x.head}</h3><blockquote>${x.q}</blockquote><span class="bybook">${cover(x.k)}<span>${bookTitle(x)}<br>${chapterLabel(x)} より</span></span></a>${x.note ? `<p>${x.note}</p>` : ""}</figure>`;
 }
 function conversation(i) {
   const face = bio.match(/<svg[\s\S]*?<\/svg>/)[0];
   const b = books.find((b) => b.slug === stops[i][0]);
   const message = longreads[i].prompt.replace(
     /『([^』]+)』/g,
-    (_, title) => `<a class="link" href="${bookLink(b)}">『${title}』</a>`,
+    (_, title) => `<a class="link" href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored">『${title}』［PR］</a>`,
   );
   return `<aside id="talk" class="talk"><small>IRIS CAFÉ　／　読者の交流</small><h3>${b.country}について、<br>話しませんか？</h3><div class="chat"><a class="portrait" href="https://iris-institute.com/profile" target="_blank" rel="noopener">${face}國本</a><div class="speech"><small>Iris Institute 編集長</small>${message}</div></div>${chatInvite(b.country)}</aside>`;
 }
@@ -556,7 +564,7 @@ function article(i) {
   return `<article class="pad essay long"><a class="link" href="#journal">← 読みもの一覧</a><div class="photo">${pic(c[0])}</div><div class="gold">${c[1]}</div><h1>${title}</h1>${sub ? `<h3>${sub}</h3>` : ""}<div class="date">作成　2026年12月22日</div>${bio}${body}<div class="summary"><div class="gold">読後のひとこと</div>${d.takeaway}</div>
  <h2 id="questions" tabindex="-1">よくある質問</h2>${d.faq.map(([q, a]) => `<details class="qa"><summary>${q}</summary><p>${cite(a)}</p></details>`).join("")}
  ${conversation(i)}
- <div class="gold">次の一冊</div>${bookRow(b)}<a class="row" href="#story${n}">${pic(cities[n][0])}<div><small>次の街へ</small><br>${cities[n][1]}</div></a><a class="center link" href="#shelf">世界を旅する本棚へ →</a>${invite}
+ <div class="gold">次の一冊</div>${bookRow(b)}<a class="row" href="${storyUrl(n)}">${pic(cities[n][0])}<div><small>次の街へ</small><br>${cities[n][1]}</div></a><a class="center link" href="#shelf">世界を旅する本棚へ →</a>${invite}
  <h2 id="sources" tabindex="-1">書籍本文からの引用</h2><div class="contents citations">${ex.map((x) => nav("ex" + x.sec, "『" + x.name + "』 " + chapterLabel(x) + " ↑")).join("")}</div><h2>照合先・参考資料（${d.refs.length}件）</h2><small>資料の確認日　2026年12月22日</small><ol>${d.refs.map(([t, m, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a><small>${m}</small></li>`).join("")}</ol><div class="up">${nav("toc", "目次へ戻る ↑")}</div><a class="cta" href="#journal">ほかの街を読む →</a></article>`;
 }
 function detail(i) {
@@ -571,7 +579,7 @@ function detail(i) {
  <p>${b.intro}</p>
  <a class="cta" href="${amazonUrl(b)}" target="_blank" rel="noopener sponsored">［PR］Amazonで見る ↗</a>
  <a class="center link" href="https://iris-institute.com/books/${b.slug}" target="_blank" rel="noopener">Iris Institute の書籍紹介 ↗</a>
- ${more}${story ? `<a class="row" href="#story${j}">${pic(cities[j][0])}<div><small>街の物語を読む</small>${cities[j][2]}</div></a>` : ""}
+ ${more}${story ? `<a class="row" href="${storyUrl(j)}">${pic(cities[j][0])}<div><small>街の物語を読む</small>${cities[j][2]}</div></a>` : ""}
  ${invite}<br><div class="gold">本棚をもう一歩</div>${bookRow(books[b.next])}<a class="center link" href="#shelf">本棚に戻る →</a></section>`;
 }
 const homeTitle = document.title;
