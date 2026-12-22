@@ -211,6 +211,38 @@ a:is(:hover, :focus-visible) .amazon-button { background: #f38b00; box-shadow: 0
 .closing { background: var(--ink); color: var(--paper); padding-block: 36px 54px; }
 .closing .number { color: #ecd4a2; }
 .closing h2, .closing .more { color: inherit; }
+.reader-welcome, .chat-invite {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+}
+.reader-welcome img, .chat-invite img { border-radius: 5px; }
+.chat-invite {
+  margin-top: 2rem;
+  padding: clamp(20px, 3vw, 36px);
+  background: #f1e9d8;
+  color: var(--body);
+  border-radius: 6px;
+}
+.chat-invite figcaption { margin-top: .4rem; font-size: .85rem; text-align: center; color: #655944; }
+.chat-invite h3 { color: var(--ink); font-size: clamp(1.3rem, 2.3vw, 1.72rem); line-height: 1.5; margin-bottom: .65em; }
+.chat-join {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4em;
+  margin-top: 1.2rem;
+  padding: .95rem .6rem;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(.86rem, 3.7vw, 1.1rem);
+  line-height: 1.5;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.chat-join:hover { background: #28513c; }
 .host-message { margin-top: 1.35rem; gap: 1rem; }
 .speaker { text-align: center; font-size: .875rem; line-height: 1.5; }
 .speaker .host-face { margin-bottom: .25rem; }
@@ -292,6 +324,12 @@ footer p { font-size: .8125rem; }
   .book-tile h3 { font-size: 1.17rem; }
   .book-tile p { font-size: 1rem; line-height: 1.85; }
   .closing { padding-block: 30px 38px; }
+  .reader-welcome, .chat-invite { grid-template-columns: 1fr; gap: 1.2rem; }
+  .reader-welcome img { max-width: 320px; margin-inline: auto; aspect-ratio: 2.1; object-fit: cover; }
+  .chat-invite { padding: 1.3rem clamp(12px, 4vw, 28px); }
+  .chat-invite figure { width: min(80%, 218px); margin-inline: auto; }
+  .chat-invite h3 { text-wrap: balance; }
+  .chat-join { padding-inline: .3rem; }
   footer .prose { display: block; line-height: 1.7; }
   footer p { margin-top: .45rem; }
 }
