@@ -11,134 +11,39 @@
     "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP",
     "Noto Serif", serif;
 }
-.wide-header {
-  min-height: 78px;
+.mast {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 0.65rem clamp(1.5rem, 4.6vw, 5rem);
+  padding: 10px 4.15%;
+  gap: clamp(18px, 4vw, 70px);
   background: #f4ede2;
+  min-height: clamp(68px, 6vw, 96px);
 }
-.wordmark {
-  display: inline-flex;
-  gap: 0.7rem;
-  align-items: center;
-  text-decoration: none;
+.mast header {
+  display: contents;
 }
-.wordmark img {
-  width: clamp(37px, 4vw, 62px);
+.mast .brand {
+  margin-right: auto;
+  font-size: clamp(28px, 3.2vw, 52px);
+  letter-spacing: 0;
 }
-.wordmark span {
-  padding-inline-start: 0.7rem;
-  border-inline-start: 1px solid #ded4c3;
-  font:
-    600 clamp(2rem, 3.2vw, 3.35rem) / 1.05 Georgia,
-    serif;
-  white-space: nowrap;
+.mast .brand svg {
+  width: clamp(38px, 4vw, 60px);
+  height: auto;
+  aspect-ratio: 1;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
 }
-.wide-header nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.4rem, 3.5vw, 3.5rem);
-}
-.wide-header nav a {
+.mast nav {
+  gap: clamp(18px, 4vw, 70px);
+  border: none;
+  margin: 0;
+  height: auto;
   color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: clamp(1rem, 1.5vw, 1.4rem);
-  white-space: nowrap;
+  font-size: clamp(15px, 1.5vw, 22px);
 }
-.wide-header nav a:hover,
-.text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-.welcome {
-  min-height: clamp(390px, 32.5vw, 590px);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: #f1eade;
-  display: flex;
-  align-items: center;
-}
-.hero-image {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: 68%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  mask-image: linear-gradient(90deg, transparent, #000 15%);
-}
-.welcome::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    #f3ece2 0%,
-    #f3ece2 24%,
-    #f3ece2ed 31%,
-    #f3ece25e 38%,
-    transparent 45%
-  );
-}
-.hero-content {
-  padding: clamp(3rem, 5.2vw, 5rem) 0 clamp(3rem, 4vw, 4rem)
-    clamp(1.5rem, 4.6vw, 5rem);
-}
-.welcome h1 {
-  font-size: clamp(2.6rem, 4.15vw, 4.6rem);
-  line-height: 1.22;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-}
-.welcome h1::after {
-  content: "";
-  display: block;
-  height: 3px;
-  width: 3.5rem;
-  background: var(--gold);
-  margin: 0.41em 0 0.36em;
-}
-.welcome p {
-  color: var(--text);
-  font-size: clamp(1.05rem, 1.8vw, 1.7rem);
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  margin-bottom: 1.22em;
-}
-.button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.1em;
-  max-width: 100%;
-  min-height: 47px;
-  padding: 0.65em 1.45em;
-  border: solid 1px var(--green);
-  border-radius: 5px;
-  background: var(--green);
-  color: #fffaf1;
-  font-size: clamp(1rem, 1.5vw, 1.4rem);
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-}
-.button:hover {
-  background: #203a29;
-}
-.welcome .button {
-  padding-inline: 1.8em;
-}
-.welcome .hero-link-note {
-  margin: 0.55em 0 0;
-  font-size: 0.88rem;
-  color: #3e473c;
+.mast header a:last-child {
+  order: 1;
 }
 .themes {
   padding: clamp(1rem, 1.9vw, 2rem) clamp(1.25rem, 3vw, 4rem) 0;
@@ -239,24 +144,12 @@ body,
   scrollbar-width: auto;
   box-shadow: none;
 }
-#app > header:not(.wide-header),
-#app > nav,
-#gift,
-.hero .intro {
+#gift {
   display: none;
 }
 .desktop-only {
   display: block;
 }
-.wide-header nav {
-  margin: 0;
-  height: auto;
-  border: 0;
-}
-.wide-header nav a {
-  color: var(--text);
-}
-.wordmark img,
 .cards img,
 .wide-gift img {
   display: block;
@@ -264,9 +157,6 @@ body,
 }
 .cards img {
   width: 100%;
-}
-.welcome .hero-content {
-  padding-left: 4.15%;
 }
 .wide-gift.away {
   visibility: hidden;
@@ -279,13 +169,12 @@ button:focus-visible {
   outline: 3px solid #98672c;
   outline-offset: 4px;
 }
-.wide-header a:hover,
+.mast a:hover,
 footer a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.pad,
-.hero {
+.pad {
   width: min(92%, 1260px);
   margin: 0 auto;
   padding: 48px 0;
@@ -298,43 +187,97 @@ footer a:hover {
 .gold {
   font-size: 14px;
 }
+
 .hero {
+  background: #f3ece2;
+  font-family: var(--serif);
+  height: clamp(370px, 37vw, 645px);
   min-height: 0;
-  height: clamp(290px, 31vw, 410px);
-  padding: 0;
-  margin-top: 48px;
-  background: var(--ink);
+}
+.hero .morning,
+.hero > svg {
+  width: 67%;
+  left: auto;
+  right: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
 }
 .hero:after {
-  background: linear-gradient(
-    90deg,
-    #102a20ef 4%,
-    #102a20b5 40%,
-    transparent 76%
-  );
+  left: 33%;
+  background: linear-gradient(0deg, #0e110eda, #0e110e85 30%, transparent 62%);
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+}
+.hero .intro {
+  left: 4.15%;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+}
+.hero .intro h1 {
+  color: var(--ink);
+  font-size: clamp(29px, 4.1vw, 73px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+.hero .intro h1:after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0.42em 0 0.36em;
+  background: var(--gold);
+}
+.hero .intro p {
+  color: var(--text);
+  font-size: clamp(16px, 1.76vw, 27px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.2em;
+  line-height: 1.55;
+  text-shadow: none;
+}
+.hero .paths {
+  display: block;
+}
+.hero .paths .peek {
+  width: fit-content;
+  height: auto;
+  padding: 0.65em 1.5em;
+  background: var(--green);
+  font-size: clamp(15px, 1.55vw, 22px);
+  box-shadow: none;
+  position: relative;
+}
+.hero .paths .peek:hover {
+  background: var(--ink);
+}
+.hero .paths .peek small {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  font: 500 clamp(12px, 1.1vw, 16px) / 1.4 var(--serif);
+  color: var(--ink);
 }
 .hero .caption {
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  right: 40%;
-  left: 5%;
+  left: 49%;
+  right: 4%;
+  bottom: 7%;
   font-family: var(--serif);
+  text-shadow: 0 1px 5px #000b;
 }
 .hero .caption h2 {
-  font-size: clamp(26px, 3vw, 40px);
-  margin: 12px 0 24px;
+  font-size: clamp(21px, 2.28vw, 38px);
+  margin: 5px 0 12px;
+  line-height: 1.45;
   text-wrap: balance;
 }
 .hero .actions {
   justify-content: start;
-  gap: 32px;
+  gap: clamp(24px, 3vw, 48px);
 }
-.hero .morning,
-.hero > svg {
-  width: 80%;
-  left: auto;
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
+.hero .actions a {
+  font-size: clamp(15px, 1.45vw, 20px);
 }
 .journal,
 #shelf {
@@ -540,47 +483,12 @@ footer {
   padding: 30px 4%;
 }
 @media (max-width: 1023px) {
-  .wide-header {
-    padding: 10px 3%;
-    gap: 18px;
-    min-height: 66px;
-  }
-  .wide-header nav {
-    gap: 1.7vw;
-  }
-  .wide-header nav a {
-    font-size: clamp(13px, 1.65vw, 16px);
-  }
-  .wordmark span {
-    font-size: 28px;
-  }
-  .welcome h1 {
-    font-size: 4.26vw;
-  }
-  .welcome {
-    min-height: 0;
-  }
-  .welcome .hero-content {
-    padding-block: 4vw;
-  }
-  .welcome p {
-    font-size: 16px;
-  }
-  .welcome .button {
-    font-size: 15px;
-  }
-  .hero-image {
-    object-position: 65% center;
-  }
   .cards a span {
     font-size: 16px;
   }
   .journal,
   #shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hero .caption {
-    right: 30%;
   }
   .host .speech,
   .line-invite .body {

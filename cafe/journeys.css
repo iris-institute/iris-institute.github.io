@@ -1171,4 +1171,5 @@ footer {
   }
 }
 
-.wide-header, .wide-gift, .desktop-only {display:none}
+.mast {display:contents}
+.wide-gift, .desktop-only {display:none}

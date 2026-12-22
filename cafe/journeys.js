@@ -181,7 +181,7 @@ function slide(n) {
   city = (n + cities.length) % cities.length;
   let [img, loc, title] = cities[city];
   document.querySelector(".hero").innerHTML =
-    (img === "hanoi"
+    (!desktop.matches && img === "hanoi"
       ? '<img class="morning" alt="" src="images/journeys/old.webp">'
       : pic(img)) +
     '<div class="intro"><h1>世界を知る。<br>世界とつながる。</h1><p>世界が好きな人のための、<br>もうひとつの居場所。</p><div class="paths"><a class="peek" target="_blank" rel="noopener" href="' +
@@ -476,16 +476,7 @@ function detail(i) {
 const homeTitle = document.title;
 const desktop = matchMedia("(min-width: 700px)");
 function cafeEntrance() {
-  return `    <section class="welcome" aria-labelledby="hero-title">
-      <img class="hero-image" src="images/cafe.webp" width="1040" height="516" fetchpriority="high" alt="">
-      <div class="hero-content">
-        <h1 id="hero-title">世界を知る。<br>世界とつながる。</h1>
-        <p>歴史や文化、旅の話を楽しむ<br>オンラインコミュニティ。</p>
-        <a class="button" aria-describedby="hero-line-note" href="${lineURL}" target="_blank" rel="noopener">世界カフェをのぞく <span aria-hidden="true">→</span></a>
-        <p class="hero-link-note" id="hero-line-note">LINEオープンチャットへ</p>
-      </div>
-    </section>
-    <div class="themes" id="explore">
+  return `    <div class="themes" id="explore">
       <ul class="cards" aria-label="Iris Caféのテーマ">
         <li><a href="/cafe/history-map/"><img src="images/culture.webp" width="479" height="197" alt="" loading="lazy"><span>世界の文化を知る <b aria-hidden="true">→</b></span></a></li>
         <li><a href="#journal"><img src="images/travel.webp" width="469" height="197" alt="" loading="lazy"><span>旅と暮らし <b aria-hidden="true">→</b></span></a></li>
@@ -520,30 +511,20 @@ function render() {
   else {
     home = true;
     html =
-      (desktop.matches ? cafeEntrance() : "") +
       '<section class="hero" tabindex="0" aria-label="世界のカフェ。左右キーで街を切り替え、スペースキーで自動送りを停止・再開"></section>' +
+      (desktop.matches ? cafeEntrance() : "") +
       journal() +
       shelf() +
       community();
   }
   app.innerHTML =
-    `<header class="wide-header">
-    <a class="wordmark" href="#home"><img src="images/iris.webp" width="65" height="61" alt=""><span>Iris Café</span></a>
-    <nav aria-label="メインナビゲーション">
-      <a href="/cafe/history-map/">世界を知る</a>
-      <a href="#journal">旅と暮らし</a>
-      <a href="/books/">書籍一覧</a>
-      <a href="#club">交流</a>
-      <a href="/profile/">主宰者より</a>
-    </nav>
-    </header>` +
-    '<header><a href="#home" class="brand">' +
+    '<div class="mast"><header><a href="#home" class="brand">' +
     pic("logo") +
     'Iris Café</a><a style="font-size:25px" aria-label="メニュー" href="#' +
     (r === "menu" ? "home" : "menu") +
     '">' +
     (r === "menu" ? "×" : "☰") +
-    '</a></header><nav><a href="#home">世界のカフェ</a><a href="#journal">読みもの</a><a href="#shelf">本棚</a><a href="#club">交流</a></nav><main tabindex="-1">' +
+    '</a></header><nav aria-label="メインナビゲーション"><a href="#home">世界のカフェ</a><a href="#journal">読みもの</a><a href="#shelf">本棚</a><a href="#club">交流</a></nav></div><main tabindex="-1">' +
     html +
     '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a></footer>';
   if (home) {
@@ -619,7 +600,7 @@ function positionGift() {
     !!app.querySelector(".letter") ||
       Array.from(
         app.querySelectorAll(
-          "footer, .hero .actions, .themes span, .journal .row div, .journal details, .community .line-invite, #shelf a, .essay, .menu, .invite",
+          "footer, .hero .caption, .themes span, .journal .row div, .journal details, .community .line-invite, #shelf a, .essay, .menu, .invite",
         ),
       ).some(touches),
   );
@@ -628,7 +609,9 @@ const layoutObserver = new ResizeObserver(positionGift);
 layoutObserver.observe(app);
 app.addEventListener("scroll", positionGift, { passive: true });
 window.addEventListener("resize", positionGift);
-desktop.addEventListener("change", render);
+desktop.addEventListener("change", () => {
+  if (app.querySelector(".hero")) render();
+});
 history.scrollRestoration = "manual";
 onhashchange = render;
 render();
