@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" fill="none">
+  <title>Iris Café</title>
+  <g stroke="#0b5138" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="49" cy="74" rx="42" ry="9" fill="#fff4df" stroke-width="2.7"/>
+    <path d="M16 75q31 9 66 0" stroke="#ddc7a3" stroke-width="1.8"/>
+    <path d="M87 32c10-10 22-5 19 6-2 10-14 16-27 18" stroke-width="5.5"/>
+    <path d="M6 26q4 33 27 44v5q16 6 32 0v-5q20-11 24-44" fill="#fff2dd" stroke-width="3.2"/>
+    <path d="M13 37q6 19 19 25" stroke="#ecd5b4" stroke-width="4"/>
+    <ellipse cx="47.5" cy="25.5" rx="42" ry="20.7" fill="#fff5df" stroke-width="3.2"/>
+  </g>
+  <ellipse cx="47.5" cy="25.5" rx="37.5" ry="16.5" fill="#682917"/>
+  <path d="M17 22q11-13 43-10" stroke="#994927" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M39 30q5-12 16-9-1 6-16 9" fill="#d7b7e3"/>
+  <path d="M40 30q13-2 26-10-6 12-26 10" fill="#b08ac4"/>
+  <path d="M39 30q6-6 15-4-3 5-15 4" fill="#eed3ee"/>
+</svg>

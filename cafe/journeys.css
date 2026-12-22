@@ -55,9 +55,9 @@ header {
     serif;
   letter-spacing: -1px;
 }
-.brand svg {
-  width: 42px;
-  height: 44px;
+.brand img {
+  width: 56px;
+  height: auto;
 }
 header button {
   width: 44px;

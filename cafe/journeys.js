@@ -139,7 +139,7 @@ const longreads = stops.map(([slug]) => window.cafeStories[slug]);
 const extracts = longreads.map((d) => d.extracts);
 const photoPath = (image, num = 0) => `images/journeys/${image}${num}.webp`;
 function pic(k) {
-  const src = ["logo", "pdf", "club"].includes(k)
+  const src = ["pdf", "club"].includes(k)
     ? `images/journeys/${k}.webp`
     : photoPath(k);
   return `<svg aria-hidden="true"><image width="100%" height="100%" preserveAspectRatio="xMidYMid slice" href="${src}"/></svg>`;
@@ -620,7 +620,7 @@ function render() {
   }
   app.innerHTML =
     '<div class="mast"><header><a href="#home" class="brand">' +
-    pic("logo") +
+    '<img src="images/cafe-cup.svg" width="56" height="44" alt="">' +
     'Iris Café</a><a style="font-size:25px" aria-label="メニュー" href="#' +
     (r === "menu" ? "home" : "menu") +
     '">' +

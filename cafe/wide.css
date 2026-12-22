@@ -27,12 +27,8 @@
   font-size: clamp(28px, 3.2vw, 52px);
   letter-spacing: 0;
 }
-.mast .brand svg {
-  width: clamp(38px, 4vw, 60px);
-  height: auto;
-  aspect-ratio: 1;
-  padding-right: 10px;
-  border-right: 1px solid var(--line);
+.mast .brand img {
+  width: 1.64em;
 }
 .mast nav {
   gap: clamp(18px, 4vw, 70px);

@@ -31,10 +31,8 @@ h1, h2, h3, p, figure { margin: 0; }
   background: #f4ede2;
 }
 .brand { display: inline-flex; gap: .7rem; align-items: center; text-decoration: none; }
-.brand img { width: clamp(37px, 4vw, 62px); }
+.brand img { width: clamp(48px, 5.25vw, 86px); }
 .brand span {
-  padding-inline-start: .7rem;
-  border-inline-start: 1px solid #ded4c3;
   font: 600 clamp(2rem, 3.2vw, 3.35rem)/1.05 Georgia, serif;
   white-space: nowrap;
 }
