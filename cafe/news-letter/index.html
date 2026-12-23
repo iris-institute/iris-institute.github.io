@@ -7,9 +7,9 @@
   <meta name="description" content="Iris Caféのメルマガに登録すると、初回メールで『世界を読み解く50の問い』のPDFを無料で受け取れます。">
   <link rel="canonical" href="https://iris-institute.github.io/cafe/news-letter/">
   <link rel="icon" href="../images/cafe-cup.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=20261223-letter">
   <link rel="stylesheet" href="letter.css?v=20261218-1">
-  <script defer src="letter.js?v=20261222-1"></script>
+  <script defer src="letter.js?v=20261223-letter"></script>
   <script>
     if (location.hostname === 'iris-institute.github.io') {
       // The shared Google tag also serves .com. Keep its HQ stream off here.
@@ -33,6 +33,7 @@
   <meta property="og:image" content="https://iris-institute.github.io/cafe/news-letter/images/cover.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://iris-institute.github.io/cafe/news-letter/", "name": "世界の歴史と文化を読むメルマガ｜登録特典『世界を読み解く50の問い』｜Iris Café", "description": "Iris Caféのメルマガに登録すると、初回メールで『世界を読み解く50の問い』のPDFを無料で受け取れます。", "inLanguage": "ja"}</script>
   <!-- /Iris metadata -->
+  <script src="/cafe/gift-controls.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -50,7 +51,7 @@
       <p>メルマガに登録すると、歴史や文化をめぐる50の問いを集めた冊子を無料で受け取れます。</p>
     </div>
     <div class="registration">
-      <form id="signup" method="post">
+      <form id="signup" tabindex="-1" method="post">
         <label for="email">メールアドレス</label>
         <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required disabled>
         <label class="permission"><input id="consent" type="checkbox" checked required disabled><span>Iris Caféから、世界の歴史や文化の読み物と関連書籍の案内をメールで受け取ります。</span></label>
@@ -68,5 +69,9 @@
     </div>
   </main>
   <footer class="site-footer">Iris Institute</footer>
+  <aside class="floating-gift" aria-label="メルマガのご案内">
+    <a href="#signup"><strong>メルマガを受け取る</strong></a>
+    <button type="button" class="gift-close" aria-label="メルマガの案内を閉じる">×</button>
+  </aside>
 </body>
 </html>

@@ -93,3 +93,9 @@ form.addEventListener("submit", async event => {
 });
 
 configure();
+
+document.querySelector('.floating-gift a').addEventListener('click', event => {
+  event.preventDefault();
+  form.scrollIntoView({block: 'start'});
+  (email.disabled ? form : email).focus({preventScroll: true});
+});

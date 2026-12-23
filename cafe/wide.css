@@ -160,8 +160,8 @@ body,
 .cards img {
   width: 100%;
 }
-.wide-gift.away {
-  visibility: hidden;
+html:not(.gift-closed) #app > footer {
+  padding-bottom: calc(9rem + env(safe-area-inset-bottom));
 }
 .wide-gift {
   right: 22px;

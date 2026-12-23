@@ -636,10 +636,7 @@ function render() {
     html +
     '</main><footer><a href="#home">Iris Café</a><a href="/" class="desktop-only">Iris トップ</a><a class="desktop-only" href="#shelf">本棚</a><a class="desktop-only" href="/profile/#works">主宰者の本棚</a><a href="/profile/">主宰者より</a><a href="#letter">お便り</a><a href="/sitemap.html">サイトマップ</a><a href="https://iris-institute.com/" target="_blank" rel="noopener">Iris Institute ↗</a><p class="disclosure">Amazonのアソシエイトとして、Iris Caféは適格販売により収入を得ています。</p></footer>';
   if (home) startCarousel(document.querySelector(".hero"));
-  layoutObserver.disconnect();
-  layoutObserver.observe(app.querySelector("main"));
   app.scrollTo(0, 0);
-  positionGift();
   if (r === "story" + egyptStory && lastEgypt) {
     let target = lastEgypt === 99 ? "talk" : "ex" + (lastEgypt - 1);
     lastEgypt = 0;
@@ -654,7 +651,7 @@ function render() {
 const closeGiftButton = '<button type="button" class="gift-close" aria-label="メルマガの案内を閉じる">×</button>';
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<aside id="gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="#letter" class="sample"><span>✉</span>見本を読む</a><a href="${official}" target="_blank" rel="noopener">${pic("pdf")}<div><small>メルマガ登録特典・無料 PDF</small><b>世界を読み解く50の問いを受け取る ↗</b></div></a></aside>`,
+  `<aside id="gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="#letter" class="sample"><span>✉</span>見本を読む</a><a href="${official}" target="_blank" rel="noopener">${pic("pdf")}<div><small>世界を読み解く50の問い・無料PDF</small><b>メルマガを受け取る</b></div></a></aside>`,
 );
 document.body.insertAdjacentHTML(
   "beforeend",
@@ -662,35 +659,8 @@ document.body.insertAdjacentHTML(
 );
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<aside class="wide-gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="${official}"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガで受け取る →</strong></span></a></aside>`,
+  `<aside class="wide-gift" aria-label="メルマガ登録特典">${closeGiftButton}<a href="${official}"><img src="news-letter/images/cover.jpg" width="466" height="660" alt=""><span>世界を読み解く50の問い<strong>メルマガを受け取る</strong></span></a></aside>`,
 );
-const gift = document.querySelector(".wide-gift");
-function positionGift() {
-  if (!desktop.matches || document.documentElement.classList.contains("gift-closed")) return;
-  const reserve = gift.getBoundingClientRect();
-  const touches = (el) => {
-    const r = el.getBoundingClientRect();
-    return (
-      r.top < reserve.bottom + 4 &&
-      r.bottom > reserve.top - 4 &&
-      r.left < reserve.right + 4 &&
-      r.right > reserve.left - 4
-    );
-  };
-  gift.classList.toggle(
-    "away",
-    !!app.querySelector(".letter") ||
-      Array.from(
-        app.querySelectorAll(
-          "footer, .hero .caption, .themes span, .journal .row div, .journal details, .community .line-invite, #shelf a, .essay, .menu, .invite",
-        ),
-      ).some(touches),
-  );
-}
-const layoutObserver = new ResizeObserver(positionGift);
-layoutObserver.observe(app);
-app.addEventListener("scroll", positionGift, { passive: true });
-window.addEventListener("resize", positionGift);
 desktop.addEventListener("change", () => {
   if (app.querySelector(".hero")) render();
 });

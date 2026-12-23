@@ -305,6 +305,7 @@ body:has(dialog[open]) .floating-gift { visibility: hidden; }
   gap: .35rem;
 }
 .floating-gift strong {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -328,20 +329,4 @@ body:has(dialog[open]) .floating-gift { visibility: hidden; }
   .floating-gift img { width: 38px; }
   .floating-gift-text { font-size: .9375rem; gap: .25rem; }
   .floating-gift strong { min-height: 50px; font-size: 1.1875rem; padding-inline: .625rem; }
-}
-
-.floating-gift svg { display: none; }
-.floating-gift.compact { padding: 0; border-radius: 2rem; }
-.compact .floating-gift-text > span, .floating-gift.compact img { display: none; }
-.floating-gift.compact strong {
-  min-height: 44px;
-  padding: .4rem 1rem;
-  font-size: 1rem;
-  gap: .45em;
-  border-radius: 2rem;
-}
-.floating-gift.compact svg { display: block; }
-@media (max-width: 740px) {
-  .compact .gift-verb { display: none; }
-  .floating-gift.compact strong { padding-inline: .75rem; font-size: .875rem; }
 }

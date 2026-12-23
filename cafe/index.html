@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://iris-institute.github.io/cafe/">
   <meta property="og:image" content="https://iris-institute.github.io/cafe/images/cafe.webp">
   <link rel="icon" href="images/cafe-cup.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="journeys.css?v=20261222-close">
+  <link rel="stylesheet" href="journeys.css?v=20261223-letter">
   <script defer src="stories.js"></script>
   <script defer src="stories-italy.js"></script>
   <script defer src="stories-mexico.js"></script>
@@ -21,8 +21,8 @@
   <script defer src="stories-uk.js"></script>
   <script defer src="chapters.js"></script>
   <script defer src="photos.js"></script>
-  <script defer src="journeys.js?v=20261222-subtitle"></script>
-  <link rel="stylesheet" href="wide.css?v=20261222-subtitle" media="(min-width: 700px)">
+  <script defer src="journeys.js?v=20261223-letter"></script>
+  <link rel="stylesheet" href="wide.css?v=20261223-letter" media="(min-width: 700px)">
   <script>
     if (location.hostname === 'iris-institute.github.io') {
       // The shared Google tag also serves .com. Keep its HQ stream off here.
@@ -37,25 +37,7 @@
       document.head.append(tag);
     }
   </script>
-  <script>
-    // Shared by the Café homepage and the static city articles.
-    (() => {
-      const key = 'iris.cafe.giftClosed';
-      const hide = () => document.documentElement.classList.add('gift-closed');
-      function restore() {
-        try {
-          if (sessionStorage.getItem(key) === '1') hide();
-        } catch { /* Storage may be disabled. */ }
-      }
-      restore();
-      window.addEventListener('pageshow', restore);
-      document.addEventListener('click', event => {
-        if (!event.target.closest('.gift-close')) return;
-        hide();
-        try { sessionStorage.setItem(key, '1'); } catch { /* Closed for this page. */ }
-      });
-    })();
-  </script>
+  <script src="/cafe/gift-controls.js" defer></script>
   <!-- Iris metadata -->
   <meta property="og:site_name" content="Iris Café">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://iris-institute.github.io/cafe/", "name": "Iris Café｜世界の歴史・文化と旅を語るオンラインコミュニティ", "description": "世界史や海外旅行が好きな人が集まるIris Café（アイリスカフェ）。地図でたどる歴史や旅の記録の書き方を読み、LINEオープンチャットで語り合えます。", "inLanguage": "ja"}</script>

@@ -314,3 +314,21 @@ h1, h2, h3, p, figure { margin: 0; }
   .site-header nav { max-width: 22rem; gap: .35rem 1.2rem; }
   .site-header nav a { font-size: .875rem; }
 }
+
+/* Standalone readings and the sign-up page. */
+.floating-gift a { text-decoration: none; }
+.floating-gift strong { white-space: nowrap; }
+.floating-gift .gift-close {
+  background: none;
+  border: 0;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 22px;
+  width: 40px;
+  height: 44px;
+}
+html:not(.gift-closed) body:has(.floating-gift) {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+.gift-closed .floating-gift, body:has(#signup[hidden]) .floating-gift { display: none; }
+#signup { scroll-margin-top: 1rem; }
