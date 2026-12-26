@@ -3,19 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Iris Café｜世界は、もっと面白い。</title>
-  <meta name="description" content="Iris Caféは、世界の街を旅する読み物と、旅や歴史を語り合う交流の場です。パリやハノイなど8都市のカフェをめぐり、歴史マップや旅の手帳を開いてみませんか。">
+  <title>Iris Café｜一杯から、世界を旅する。</title>
+  <meta name="description" content="パリのテラス席は、なぜ通りを向く？ Iris Caféで世界の街をめぐる8つの物語を読み、コーヒーやお茶の向こうにある暮らしと文化に触れてみませんか。">
   <link rel="canonical" href="https://iris-institute.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Iris Café｜世界は、もっと面白い。">
-  <meta property="og:description" content="Iris Caféは、世界の街を旅する読み物と、旅や歴史を語り合う交流の場です。パリやハノイなど8都市のカフェをめぐり、歴史マップや旅の手帳を開いてみませんか。">
+  <meta property="og:title" content="Iris Café｜一杯から、世界を旅する。">
+  <meta property="og:description" content="パリのテラス席は、なぜ通りを向く？ Iris Caféで世界の街をめぐる8つの物語を読み、コーヒーやお茶の向こうにある暮らしと文化に触れてみませんか。">
   <meta property="og:url" content="https://iris-institute.github.io/">
-  <meta property="og:image" content="https://iris-institute.github.io/home/scenes/vietnam.webp">
+  <meta property="og:image" content="https://iris-institute.github.io/cafe/images/journeys/paris0.webp">
   <link rel="icon" href="/cafe/images/iris.webp" type="image/webp">
-  <link rel="stylesheet" href="/home/style.css?v=20261225-cafe">
-  <link rel="stylesheet" href="/home/scenes.css?v=20261222-cover">
   <script src="/home/search.js?v=20261222" defer></script>
-  <script src="/home/scenes.js?v=20261222-cover" defer></script>
   <script src="/home/gift.js?v=20261223-letter" defer></script>
   <script>
     if (location.hostname === 'iris-institute.github.io') {
@@ -35,142 +32,284 @@
   <meta property="og:site_name" content="Iris Café">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Iris Café", "alternateName": "Iris Cafe", "url": "https://iris-institute.github.io/", "inLanguage": "ja"}</script>
   <!-- /Iris metadata -->
+  <style>
+:root {
+  --green: #183927;
+  --navy: #152847;
+  --gold: #ab761d;
+  --paper: #fbf6ef;
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", serif;
+  --latin: Georgia, "Times New Roman", serif;
+  --unit: min(1vw, 16px);
+  --edge: calc(5.2 * var(--unit));
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+body {
+  max-width: 1600px;
+  margin-inline: auto;
+  background: var(--paper);
+  color: var(--green);
+  font-family: var(--mincho);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:not([hidden]) { display: grid; place-items: center; width: 44px; height: 44px; }
+:focus-visible { outline: 3px solid #ad6317; outline-offset: 3px; }
+dialog form { display:flex; align-items:center; }
+dialog {
+  width: min(36rem, 92vw);
+  max-height: 85dvh;
+  border: none;
+  padding: 1.25rem;
+  background: var(--paper);
+  color: var(--green);
+  border-radius: 8px;
+}
+dialog::backdrop { background: #091a18a6; }
+dialog form { justify-content: space-between; margin-bottom: .8rem; }
+dialog h2 { font-size: 1.3rem; }
+dialog button { font: 2rem/1 var(--latin); }
+dialog input { width: 100%; border: 1px solid #77917e; background: #fff; padding: .7rem; border-radius: 3px; }
+dialog p, dialog small { font: .85rem/1.6 system-ui,sans-serif; color: #536758; }
+dialog p { margin: 1rem 0 .35rem; }
+dialog ul { list-style: none; padding: 0; max-height: 45dvh; overflow: auto; }
+dialog li a { display: grid; gap: .2em; border-top: 1px solid #dbd1c4; padding: .7rem .3rem; }
+dialog li a:hover { background: #f3ede1; }
+dialog li a:focus-visible { outline-offset: -3px; }
+body:has(dialog[open]) { overflow: hidden; }
+.floating-gift {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: .75rem;
+  margin: 1rem max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  padding: .625rem .75rem;
+  border: 1px solid #c5b286;
+  border-radius: 7px;
+  color: var(--green);
+  background: #fbf7ef;
+  box-shadow: 0 4px 16px #29271e2a;
+}
+.floating-gift.sticky {
+  position: fixed;
+  margin: 0;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 2;
+}
+body:has(dialog[open]) .floating-gift { visibility: hidden; }
+.floating-gift img { width: 50px; height: auto; border-radius: 2px; }
+.floating-gift-text {
+  display: grid;
+  text-align: center;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  gap: .35rem;
+}
+.floating-gift strong {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  font-size: 1.3125rem;
+  padding: .35rem .8rem;
+  min-height: 54px;
+  color: #fffaf1;
+  background: #2d4a36;
+  border-radius: 3px;
+}
+.floating-gift:is(:hover,:focus-visible) strong { background: #203a29; }
+@media (max-width: 740px) {
+  .floating-gift {
+    max-width: calc(100% - 1.3rem);
+    margin: .65rem max(.65rem, env(safe-area-inset-right)) max(.65rem, env(safe-area-inset-bottom)) auto;
+    gap: .625rem;
+    padding: .45rem .55rem;
+  }
+  .floating-gift.sticky { right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); }
+  .floating-gift img { width: 38px; }
+  .floating-gift-text { font-size: .9375rem; gap: .25rem; }
+  .floating-gift strong { min-height: 50px; font-size: 1.1875rem; padding-inline: .625rem; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbf8f0; color: #163c33; font: 16px/1.8 "Hiragino Mincho ProN","Yu Mincho",serif; }
+a { color: inherit; text-decoration: none; }
+header,footer,.row,.brand,nav,.btn { display: flex; align-items: center; justify-content: space-between; }
+header,footer,main { width: min(90%,1190px); margin: auto; }
+header { height: 94px; }
+.brand { font:  bold 36px Georgia; letter-spacing: -1.5px; gap: 10px; }
+.brand img { width: 42px; }
+nav,.btn,footer,p { font: 14px/2 "Hiragino Sans",sans-serif; }
+nav { gap: 26px; }
+.btn { display: inline-flex; background: #164435; color: white; gap: 24px; padding: 11px 23px; border-radius: 40px; letter-spacing: .05em; }
+.btn:hover { background: #995337; }
+a:hover h3,nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: grid; grid-template-columns: 44% 56%; background: #f1ecde; border-block: 1px solid #d9d2c1; }
+.copy { padding: clamp(38px,4.6vw,72px) 3vw clamp(38px,4.6vw,72px) 4vw; }
+.photo { position: relative; overflow: hidden; }
+.photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.photo span { position: absolute; bottom: 18px; right: 24px; color: white; text-shadow: 0 1px 6px black; font: italic 24px Georgia; }
+small { font:  bold 12px Georgia; letter-spacing: .18em; color: #995337; display: block; }
+h1 { font-size: clamp(32px,3.55vw,52px); line-height: 1.5; letter-spacing: .02em; margin: 24px 0 20px; }
+p { margin: 0 0 28px; color: #46544c; }
+.row { margin: 55px 0 22px; align-items: end; border-bottom: 1px solid #c9c4b3; padding-bottom: 15px; }
+h2 { margin: 8px 0 0; font-size: 29px; line-height: 1.5; }
+.row a { font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.3vw; }
+.grid img { width: 100%; aspect-ratio: 1.65; object-fit: cover; display: block; margin-bottom: 18px; }
+.grid a:hover img { filter: brightness(1.08); }
+h3 { font-size: clamp(16px,1.52vw,22px); line-height: 1.55; margin: 8px 0; }
+aside { background: #153e33; color: #fff7e6; margin-top: 64px; display: flex; justify-content: center; align-items: center; gap: 8%; padding: 52px 5%; }
+aside small { color: #e7c990; }
+aside p { color: inherit; margin: 14px 0 24px; }
+aside img { width: 176px; transform: rotate(5deg); box-shadow: 4px 10px 22px #081f19; }
+aside .btn { background: #f9eacd; color: #173c33; }
+footer { padding: 30px 0; font-size: 12px; }
+
+@media(max-width:850px) {
+nav { gap: 15px; font-size: 12px; }
+.copy { padding: 30px 18px; }
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+}
+@media(max-width:700px) {
+header { height: 70px; }
+.brand { font-size: 26px; gap: 5px; }
+.brand img { width: 31px; }
+nav a:not(.btn):not(.institute),nav .btn span { display: none; }
+.btn { font-size: 13px; padding: 10px 19px; }
+nav .btn { font-size: 12px; padding: 7px 14px; }
+.hero,.grid { display: block; }
+.photo { display: block; aspect-ratio: 1.48; grid-row: 1; }
+.hero { display: flex; flex-direction: column-reverse; }
+.photo span { font-size: 17px; bottom: 12px; right: 14px; }
+.copy { padding: 26px 6% 30px; }
+small { font-size: 10px; }
+h1 { font-size: clamp(25px,7.8vw,35px); margin: 13px 0; }
+p { font-size: 13px; margin-bottom: 18px; }
+.row { margin: 37px 0 18px; align-items: center; }
+h2 { font-size: 21px; }
+.row a { font-size: 12px; }
+.grid a { display: grid; grid-template-columns: 36% auto; column-gap: 14px; margin: 16px 0; align-items: center; }
+.grid img { margin: 0; aspect-ratio: 1.25; grid-row: span 2; }
+.grid small { align-self: end; }
+.grid h3 { align-self: start; margin: 5px 0; font-size: 15px; }
+aside { margin-top: 36px; display: block; padding: 30px 7%; }
+aside img { float: right; width: 23%; margin: 0 0 10px 10px; }
+aside h2 { font-size: 19px; }
+footer { font-size: 11px; }
+}.copy { container-type: inline-size; }
+h1 { font-size: min(10cqw,45px); }
+.brand img { mix-blend-mode: multiply; }
+.grid h3 span { display: inline-block; }
+@media(max-width:700px) {
+h1 { font-size: 9.8cqw; }
+.grid h3 { font-size: clamp(13px,3.8vw,16px); }
+aside .btn { padding-inline: 12px; font-size: 12px; }
+}
+@media(min-width:701px) and (max-width:1000px) {
+nav { gap: 12px; }
+.copy p { font-size: 12px; }
+.brand { font-size: 28px; }
+nav a:nth-child(2) { display: none; }
+}
+@media(max-width:380px) {
+.row h2 { font-size: 5.3vw; }
+.row a { white-space: nowrap; }
+aside h2 { font-size: 4.9vw; }
+}
+body { max-width:none; }
+header { white-space:nowrap; }
+.institute { font: bold 16px Georgia, serif; border-bottom:1px solid #a78a62; padding-block:6px; }
+.explore { display:flex; align-items:start; justify-content:space-between; margin-top:24px; border-bottom:1px solid #d9d2c1; font:14px/2 "Hiragino Sans",sans-serif; }
+.explore details { flex:1; }
+.explore summary { cursor:pointer; padding-block:8px; }
+.explore a { display:inline-block; margin:4px 22px 8px 0; text-decoration:underline; text-underline-offset:4px; }
+.explore .magnifier { width:auto; white-space:nowrap; }
+.affiliate { text-align:center; font-size:11px; margin:0 5% 12px; }
+html { scroll-padding-bottom:140px; }
+@media(max-width:800px) {
+  nav a:first-child { display:none; }
+}
+@media(max-width:700px) {
+  .institute { font-size:14px; }
+  nav { gap:10px; }
+  .explore { font-size:12px; }
+  .explore a { display:block; }
+}
+@media(max-width:440px) {
+  header { height:auto; display:grid; grid-template-columns:1fr auto; gap:4px; padding:11px 0; }
+  nav { display:contents; }
+  .brand { justify-self:start; }
+  .institute { grid-column:1; grid-row:2; justify-self:start; padding-block:4px; }
+  nav .btn { grid-column:2; grid-row:1 / 3; }
+}
+  </style>
 </head>
 <body>
-  <header class="masthead">
-    <a class="wordmark" href="/" aria-label="Iris Café トップ"><img width="65" height="61" alt="" src="/cafe/images/iris.webp">Iris Café</a>
-    <nav aria-label="メイン">
-      <a href="https://iris-institute.com/insights/">世界を知る</a>
-      <a href="/books/">本を探す</a>
-      <a href="/cafe/">カフェに入る</a>
-      <a class="institute" href="https://iris-institute.com/">Iris Institute <span aria-hidden="true">↗</span></a>
-    </nav>
-    <button class="magnifier" aria-label="記事や書籍を検索" aria-haspopup="dialog" aria-controls="search" hidden>
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
-    </button>
-  </header>
+<header>
+  <a class="brand" href="/" aria-label="Iris Café トップ"><img src="/cafe/images/iris.webp" alt="">Iris Café</a>
+  <nav aria-label="メイン">
+  <a href="#cities">街を旅する</a>
+  <a href="/cafe/">世界を旅する本棚</a>
+  <a class="institute" href="https://iris-institute.com/">Iris Institute ↗</a>
+  <a class="btn" href="#letter">無料メルマガ<span>↓</span></a></nav></header>
 
   <main>
-    <section class="hero" aria-labelledby="headline">
-      <div class="photos" aria-hidden="true">
-        <noscript><img src="/home/scenes/vietnam.webp" alt=""></noscript>
-      </div>
-      <h1 id="headline">世界は、もっと面白い。</h1>
-      <p>街角の物語を読み、<br>旅と歴史を語り合うカフェへ。</p>
-      <div class="actions">
-        <a href="/cafe/">
-          <span>Iris Café に入る <span aria-hidden="true">→</span></span>
-          <small>読み物と交流の場へ</small>
-        </a>
-        <a href="#cities">
-          <span>街をめぐる <span aria-hidden="true">↓</span></span>
-          <small>8都市の物語</small>
-        </a>
-      </div>
-      <a class="scene-book" hidden target="_blank" rel="sponsored nofollow noopener">
-        <span class="card-shine" aria-hidden="true">
-          <span class="spark"></span><span class="spark"></span><span class="spark"></span>
-        </span>
-        <img class="scene-cover" alt="" width="60" height="96" hidden>
-        <span class="pin">
-          <svg width="16" height="18" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 9c0 5-8 13-8 13S2 14 2 9a8 8 0 1 1 16 0Z"/><circle cx="10" cy="9" r="2.8"/></svg>
-          <span class="place"></span>
-        </span>
-        <span class="hook">
-          <span><span class="book-title"></span>で</span><span class="theme"></span>
-          <span class="amazon-link"><span aria-hidden="true">→</span> Amazonで見る<small>[PR]</small></span>
-        </span>
-      </a>
-    </section>
-    <div class="features">
-      <section class="feature" aria-labelledby="cafe">
-        <h2 id="cafe"><a href="/cafe/">Iris Café</a></h2>
-        <p>世界を楽しむ、世界とつながる</p>
-        <a class="story" href="/cafe/">
-          <img src="/home/images/cafe.webp" alt="" width="766" height="260">
-          <h3>世界が好きな人の、<span>もうひとつの居場所。</span></h3>
-          <span class="more">読み物と交流の案内を見る <span aria-hidden="true">→</span></span>
-        </a>
-      </section>
-      <section class="feature" aria-labelledby="institute">
-        <h2 id="institute"><a href="https://iris-institute.com/">Iris Institute</a></h2>
-        <p>世界を理解する</p>
-        <a class="story" href="https://iris-institute.com/insights/vietnam-doi-moi/#s3">
-          <img src="/home/images/rice.webp" alt="" width="766" height="260">
-          <h3>ベトナムは、なぜ米の輸出大国に？</h3>
-          <span class="more">解説記事を読む <span aria-hidden="true">↗</span></span>
-        </a>
-      </section>
-    </div>
+  <section class="hero">
+  <div class="copy"><small>CAFÉ JOURNAL　 /　 PARIS</small>
+  <h1>パリのテラス席は、<br>なぜ通りを向く？</h1>
+  <p>向かい合うより、隣に座って街を眺める。<br>一杯のコーヒーから、パリの暮らしを<br>のぞいてみませんか。</p>
+  <a class="btn" href="/cafe/stories/paris/">パリの物語を読む　→</a></div>
+  <a class="photo" href="/cafe/stories/paris/"><img src="/cafe/images/journeys/paris0.webp" alt="通りに並ぶパリのカフェの椅子"><span>Paris, France</span></a></section>
 
-    <section class="journal" aria-labelledby="cities">
-      <h2 id="cities">一杯の飲み物から、街を旅する</h2>
-      <div class="city-stories">
-        <a href="/cafe/stories/paris/">
-          <img loading="lazy" src="/cafe/images/journeys/paris0.webp" alt="">
-          <span>パリのテラス席はなぜ通りを向く？</span>
-        </a>
-        <a href="/cafe/stories/hanoi/">
-          <img loading="lazy" src="/cafe/images/journeys/hanoi0.webp" alt="">
-          <span>ハノイの小さな椅子と、朝の一杯</span>
-        </a>
-        <a href="/cafe/stories/cairo/">
-          <img loading="lazy" src="/cafe/images/journeys/cairo0.webp" alt="">
-          <span>カイロの夜、カフェはなぜ賑わう？</span>
-        </a>
-        <a href="/cafe/stories/rome/">
-          <img loading="lazy" src="/cafe/images/journeys/italy0.webp" alt="">
-          <span>ローマの朝、バールで何分過ごす？</span>
-        </a>
-        <a href="/cafe/stories/singapore/">
-          <img loading="lazy" src="/cafe/images/journeys/singapore0.webp" alt="">
-          <span>シンガポール、コピに何を足す？</span>
-        </a>
-        <a href="/cafe/stories/lisbon/">
-          <img loading="lazy" src="/cafe/images/journeys/portugal0.webp" alt="">
-          <span>リスボン、詩人の隣は空いていますか？</span>
-        </a>
-        <a href="/cafe/stories/london/">
-          <img loading="lazy" src="/cafe/images/journeys/uk0.webp" alt="">
-          <span>ロンドン、船の便りはコーヒー店で</span>
-        </a>
-        <a href="/cafe/stories/mexico-city/">
-          <img loading="lazy" src="/cafe/images/journeys/mexico0.webp" alt="">
-          <span>メキシコシティ、甘い朝の地図</span>
-        </a>
-      </div>
-      <div class="cafe-guides">
-        <a href="/cafe/history-map/">
-          <h3 class="more">歴史マップ <span aria-hidden="true">→</span></h3>
-          <p>マラッカ海峡の二つの港町を地図で見比べ、交易の歴史をたどります。</p>
-        </a>
-        <a href="/cafe/travel-journal/">
-          <h3 class="more">旅の手帳 <span aria-hidden="true">→</span></h3>
-          <p>旅先の写真を一枚選んで、そこに写らなかった音や会話を三行で書き留めてみましょう。</p>
-        </a>
-        <a href="/cafe/news-letter/">
-          <h3 class="more">メルマガに登録する <span aria-hidden="true">→</span></h3>
-          <p>世界の歴史と文化をお届けします。初回の特典は無料PDF『世界を読み解く50の問い』です。</p>
-        </a>
-      </div>
-    </section>
+  <div id="cities" class="row"><div><small>MORE STORIES</small>
+  <h2>一杯から、世界を旅する。</h2></div>
+  <a href="/cafe/">本棚へ ↗</a></div>
 
-    <a class="banner shelf" href="/books/">
-      <img class="backdrop" loading="lazy" src="/home/images/shelf.webp" width="1536" height="214" alt="">
-      <h2>世界を読む本棚</h2>
-      <span class="more">書籍一覧へ <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="banner travel" href="https://note.com/tianyinzi">
-      <img class="backdrop" loading="lazy" src="/home/images/coast.webp" width="1536" height="196" alt="">
-      <h2>Tianyinzi</h2>
-      <p>世界を旅する</p>
-      <span class="more">noteで読む <span aria-hidden="true">↗</span></span>
-    </a>
-  </main>
-  <footer class="affiliate-note">
-    <a href="/sitemap.html"><u>サイトマップ</u></a>
-    <p>Amazonのアソシエイトとして、Irisは適格販売により収入を得ています。</p>
-  </footer>
+  <div class="grid">
+
+  <a href="/cafe/stories/hanoi/"><img src="/cafe/images/journeys/hanoi0.webp" alt=""><small>HANOI　 /　 VIETNAM</small>
+  <h3>ハノイの小さな椅子と、<span>朝の一杯</span></h3></a>
+
+  <a href="/cafe/stories/cairo/"><img src="/cafe/images/journeys/cairo0.webp" alt=""><small>CAIRO　 /　 EGYPT</small>
+  <h3>カイロの夜、カフェは<span>なぜ賑わう？</span></h3></a>
+
+  <a href="/cafe/stories/rome/"><img src="/cafe/images/journeys/italy0.webp" alt=""><small>ROME　 /　 ITALY</small>
+  <h3>ローマの朝、バールで<span>何分過ごす？</span></h3></a></div>
+
+  <aside id="letter"><img src="/cafe/news-letter/images/cover.jpg" width="466" height="660" style="height:auto" alt="登録特典の表紙"><div><small>IRIS CAFÉ LETTER</small>
+  <h2>次の旅は、メールで。</h2>
+  <p>世界の歴史や文化をひもとく読み物をお届けします。<br>ご登録の方に『世界を読み解く50の問い』をプレゼント。</p>
+  <a class="btn" href="/cafe/news-letter/">無料で登録して特典を受け取る　→</a></div></aside>
+
+  <div class="explore">
+    <details>
+      <summary>もっと見る</summary>
+      <a href="/cafe/stories/singapore/">シンガポール</a>
+      <a href="/cafe/stories/lisbon/">リスボン</a>
+      <a href="/cafe/stories/london/">ロンドン</a>
+      <a href="/cafe/stories/mexico-city/">メキシコシティ</a>
+      <br>
+      <a href="/cafe/history-map/">歴史マップ</a>
+      <a href="/cafe/travel-journal/">旅の手帳</a>
+      <a href="/books/">書籍一覧</a>
+      <a href="https://iris-institute.com/insights/">Iris Insights</a>
+      <a href="https://note.com/tianyinzi">旅の記録（note）</a>
+      <a href="/sitemap.html">サイトマップ</a>
+    </details>
+    <button class="magnifier" aria-haspopup="dialog" aria-controls="search" hidden>記事や書籍を検索</button>
+  </div>
+</main>
+<footer>© Iris Café<a href="https://iris-institute.com/">運営　Iris Institute ↗</a></footer>
+<p class="affiliate">Amazonのアソシエイトとして、Irisは適格販売により収入を得ています。</p>
   <a class="floating-gift" href="/cafe/news-letter/" aria-label="メルマガを受け取る（特典『世界を読み解く50の問い』）">
     <img src="/cafe/news-letter/images/cover.jpg" width="466" height="660" alt="">
     <span class="floating-gift-text">
